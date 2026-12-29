@@ -15,7 +15,25 @@
 <section class="faixa abertura">
 <h1>Seu celular vira o painel de botões do PC</h1>
 <p>Atalhos para Premiere, OBS, Illustrator, Affinity e Windows, no estilo do Stream Deck. Você usa o celular que já tem.</p>
+<div class="acoes"><a class="botao" href="https://github.com/enguiner/deck-celular">Acompanhar no GitHub</a><span class="situacao">Em construção: ainda não dá para baixar.</span></div>
+</section>
+<section class="faixa" aria-label="Painel de teste">
+<div class="painel">
+<div class="corpo">
+<div class="bandeja" id="programas" role="group" aria-label="Programas"></div>
+<div class="bandeja" id="teclas" role="group" aria-label="Botões do programa"></div>
+<div class="bandeja giratorio">
+<div class="visor"><span id="funcao"></span><output id="leitura"></output></div>
+<div id="disco" role="slider" tabindex="0" aria-valuenow="0"><b></b></div>
+<div id="funcoes" role="group" aria-label="Função do botão giratório"></div>
+<div class="passos"><button type="button" id="menos" aria-label="Um passo para trás">−</button><button type="button" id="mais" aria-label="Um passo para a frente">+</button></div>
+</div>
+</div>
+<div class="rodape-painel"><span class="conectado">Modo de teste</span><span id="paginas"></span><span id="aviso" aria-live="polite">Toque em uma tecla</span></div>
+</div>
+<p class="legenda">Este painel é um teste: toque nas teclas, segure as que têm um ponto, gire o botão e troque de programa. Aqui ele só mostra o atalho; nada é enviado ao seu computador.</p>
 </section>
 </main>
+<script type="module" src="painel.js"></script>
 </body>
 </html>
