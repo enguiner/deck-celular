@@ -1,8 +1,8 @@
 # Passagem de trabalho
 
-**Pronto:** design aprovado para referência, dados iniciais e instruções.
+**Pronto:** código do programa do PC, do aplicativo Android e do plugin do Premiere, com guia e instaladores.
 **Em andamento:** nada.
-**Próximo:** publicar aqui o código do aplicativo, que já funciona e está em testes.
+**Próximo:** corrigir o que aparecer nos testes de quem baixar. Falta conferir o OBS de verdade e o tempo da agulha no Premiere.
 
 ## Decisões
 (anote aqui a data, a decisão e o motivo)

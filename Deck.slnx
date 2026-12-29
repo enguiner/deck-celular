@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Deck.Dominio/Deck.Dominio.csproj" />
+    <Project Path="src/Deck.Servidor/Deck.Servidor.csproj" />
+    <Project Path="src/Deck.Windows/Deck.Windows.csproj" />
+  </Folder>
+  <Folder Name="/testes/">
+    <Project Path="testes/Deck.Dominio.Testes/Deck.Dominio.Testes.csproj" />
+    <Project Path="testes/Deck.Servidor.Testes/Deck.Servidor.Testes.csproj" />
+  </Folder>
+</Solution>

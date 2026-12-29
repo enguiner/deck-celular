@@ -1,0 +1,30 @@
+{
+  "manifestVersion": 5,
+  "id": "app.deck.premiere",
+  "name": "Deck",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": { "app": "premierepro", "minVersion": "27.0.0" },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "deck",
+      "label": { "default": "Deck" },
+      "minimumSize": { "width": 180, "height": 60 },
+      "preferredDockedSize": { "width": 220, "height": 90 },
+      "preferredFloatingSize": { "width": 260, "height": 100 }
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": [
+        "ws://localhost/",
+        "ws://localhost:47470",
+        "ws://localhost:47471",
+        "ws://localhost:47472",
+        "ws://localhost:47473",
+        "ws://localhost:47474"
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Deck</title>
+<!-- cores.css, base.css e celular.css são copiados das telas do deck pelo montar.ps1, para o visual ser um só. -->
+<link rel="stylesheet" href="comum/cores.css">
+<link rel="stylesheet" href="comum/base.css">
+<link rel="stylesheet" href="comum/celular.css">
+<style>
+#digitar { display: flex; align-items: center; gap: 16px; }
+#endereco {
+  width: 300px; height: 54px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--pc-campo-borda); background: var(--pc-campo);
+  color: #FFFFFF; font: 500 20px Inter, sans-serif; -webkit-user-select: text; user-select: text;
+}
+#abrir { height: 54px; padding: 0 36px; border-radius: 27px; font-size: 18px; }
+#digitar a { color: var(--visor-texto); padding: 12px 0; font-size: 17px; }
+</style>
+</head>
+<body>
+<div id="palco">
+<main id="tela-sem-conexao">
+  <div>
+    <h1 id="titulo">Procurando o computador</h1>
+    <p id="explicacao" aria-live="polite">O celular e o computador precisam estar no mesmo Wi-Fi.</p>
+  </div>
+  <ul id="dicas" hidden>
+    <li class="cartao">O computador está ligado e fora do modo de suspensão?</li>
+    <li class="cartao">O programa do deck está aberto, perto do relógio do Windows?</li>
+    <li class="cartao">O celular está no mesmo Wi-Fi do computador?</li>
+  </ul>
+  <div class="acoes" id="acoes" hidden>
+    <button id="tentar" class="principal">Tentar de novo</button>
+    <a id="outro-codigo" href="#endereco">Digitar o endereço</a>
+  </div>
+  <form id="digitar" hidden>
+    <input id="endereco" inputmode="decimal" autocomplete="off" placeholder="192.168.0.10" aria-label="Endereço do computador">
+    <button id="abrir" class="principal">Conectar</button>
+    <a id="voltar" href="#voltar">Voltar</a>
+  </form>
+</main>
+</div>
+<script>
+const achar = (id) => document.getElementById(id);
+
+function ajustar() {
+  const { clientWidth: largura, clientHeight: altura } = document.documentElement;
+  const escala = Math.min(altura / 390, largura / 844);
+  Object.assign(achar('palco').style, {
+    width: `${largura / escala}px`, height: `${altura / escala}px`, transform: `scale(${escala})`,
+  });
+}
+
+function digitar(sim) {
+  achar('digitar').hidden = !sim;
+  achar('acoes').hidden = achar('dicas').hidden = sim;
+  if (sim) achar('endereco').focus();
+}
+
+// Chamadas pelo aplicativo.
+function naoAchou() {
+  if (!achar('digitar').hidden) return;
+  achar('titulo').textContent = 'O computador não respondeu';
+  achar('explicacao').textContent = 'O deck continua procurando e abre sozinho quando achar.';
+  digitar(false);
+}
+function enderecoErrado() {
+  achar('explicacao').textContent = 'Confira o endereço. Ele aparece no computador, em "Instalar no celular".';
+}
+
+achar('tentar').addEventListener('click', () => { location.href = 'deck://procurar'; });
+achar('outro-codigo').addEventListener('click', (evento) => { evento.preventDefault(); digitar(true); });
+achar('voltar').addEventListener('click', (evento) => { evento.preventDefault(); digitar(false); });
+achar('digitar').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  location.href = `deck://endereco?valor=${encodeURIComponent(achar('endereco').value.replaceAll(',', '.'))}`;
+});
+addEventListener('resize', ajustar);
+ajustar();
+</script>
+</body>
+</html>

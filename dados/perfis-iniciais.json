@@ -1,5 +1,5 @@
 {
-  "versao": 2,
+  "versao": 3,
   "perfis": [
     {
       "id": "geral",
@@ -242,7 +242,7 @@
           "nome": "Áudio",
           "medida": "passos",
           "esquerda": "[",
-          "direita": "]",
+          "direita": "\\",
           "sensibilidade": 3
         }
       ],
@@ -594,7 +594,7 @@
             "gestos": {
               "toque": {
                 "tipo": "atalho",
-                "valor": "Ctrl + `"
+                "valor": "Ctrl + P"
               },
               "duplo": null,
               "segurar": null
@@ -701,7 +701,7 @@
             "gestos": {
               "toque": {
                 "tipo": "atalho",
-                "valor": "M"
+                "valor": "U"
               },
               "duplo": null,
               "segurar": null
@@ -753,7 +753,7 @@
               "segurar": {
                 "nome": "Liberar",
                 "tipo": "atalho",
-                "valor": "Ctrl + Shift + L"
+                "valor": "Ctrl + Alt + Shift + L"
               }
             }
           },
@@ -785,7 +785,7 @@
               "segurar": {
                 "nome": "Refazer",
                 "tipo": "atalho",
-                "valor": "Ctrl + Y"
+                "valor": "Ctrl + Shift + Z"
               }
             }
           },
@@ -1053,6 +1053,50 @@
               "segurar": null
             }
           }
+        ]
+      ]
+    },
+    {
+      "id": "aplicativos",
+      "nome": "Aplicativos",
+      "processos": [],
+      "giratorio": [
+        {
+          "nome": "Volume",
+          "medida": "porcentagem",
+          "esquerda": "Tecla de mídia: abaixar",
+          "direita": "Tecla de mídia: aumentar",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Rolar",
+          "medida": "passos",
+          "esquerda": "Roda do mouse: para cima",
+          "direita": "Roda do mouse: para baixo",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          { "id": "aplicativos.tecla-1", "nome": "Premiere", "icone": "win", "cor": "neutro", "gestos": { "toque": { "tipo": "aplicativo", "valor": "Adobe Premiere Pro.exe" }, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-2", "nome": "Affinity", "icone": "win", "cor": "neutro", "gestos": { "toque": { "tipo": "aplicativo", "valor": "Affinity.exe" }, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-3", "nome": "Illustrator", "icone": "win", "cor": "neutro", "gestos": { "toque": { "tipo": "aplicativo", "valor": "Illustrator.exe" }, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-4", "nome": "Chrome", "icone": "win", "cor": "neutro", "gestos": { "toque": { "tipo": "aplicativo", "valor": "chrome.exe" }, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-5", "nome": "Word", "icone": "win", "cor": "neutro", "gestos": { "toque": { "tipo": "aplicativo", "valor": "WINWORD.EXE" }, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-6", "nome": "Excel", "icone": "win", "cor": "neutro", "gestos": { "toque": { "tipo": "aplicativo", "valor": "EXCEL.EXE" }, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-7", "nome": "Arquivos", "icone": "win", "cor": "neutro", "gestos": { "toque": { "tipo": "aplicativo", "valor": "explorer.exe" }, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-8", "nome": "", "icone": null, "cor": "neutro", "gestos": { "toque": null, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-9", "nome": "", "icone": null, "cor": "neutro", "gestos": { "toque": null, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-10", "nome": "", "icone": null, "cor": "neutro", "gestos": { "toque": null, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-11", "nome": "", "icone": null, "cor": "neutro", "gestos": { "toque": null, "duplo": null, "segurar": null } },
+          { "id": "aplicativos.tecla-12", "nome": "", "icone": null, "cor": "neutro", "gestos": { "toque": null, "duplo": null, "segurar": null } }
         ]
       ]
     },

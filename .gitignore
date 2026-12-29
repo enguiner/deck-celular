@@ -12,6 +12,11 @@ TestResults/
 .env.*
 *.pfx
 *.key
+*.p12
+src/Deck.Android/chave/
+
+# Gerado por src/Deck.Android/montar.ps1
+src/Deck.Servidor/aplicativo/
 
 # Sistema
 Thumbs.db

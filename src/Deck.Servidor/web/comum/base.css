@@ -1,0 +1,71 @@
+@font-face { font-family: Inter; src: url(fontes/Inter.ttf); font-weight: 100 900; }
+
+:root {
+  --grao: url(/comum/texturas/grao.png) 0 0 / 64px 64px;
+  --metal: url(/comum/texturas/metal.png) 0 0 / 240px 96px;
+  --painel-fundo: inset 0 2px 5px rgba(0, 0, 0, .6), 0 1px 0 rgba(255, 255, 255, .09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pc-fundo);
+  color: #FFFFFF;
+  font-family: Inter, sans-serif;
+  /* O desenho usa a Inter sem o ajuste automático por tamanho, que mudaria a forma das letras grandes. */
+  font-optical-sizing: none;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-weight: 600; line-height: 1.15; }
+button { font-family: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+:is(button, a, input):focus-visible { outline: 3px solid var(--foco-do-teclado); outline-offset: 2px; }
+
+/* Todas as teclas são iguais. O laranja só marca o que está ativo. */
+.tecla {
+  position: relative; min-width: 0; border: 0; border-radius: 11px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+  background: var(--tecla-fundo); color: var(--tecla-texto); box-shadow: var(--tecla-sombra);
+}
+.tecla .nome {
+  max-width: 100%; font-weight: 500; font-size: 12px; line-height: 1.2; overflow-wrap: break-word;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.tecla.apertada { box-shadow: var(--tecla-apertada-sombra); transform: translateY(2px) scale(.98); }
+.tecla:is([data-luz="ligada"], [data-luz="confirmar"]) { background: var(--destaque-fundo); color: var(--texto-no-destaque); box-shadow: var(--tecla-sombra), 0 0 14px rgba(252, 119, 60, .4); }
+.tecla:is([data-luz="gravando"], [data-luz="ao-vivo"]) { background: var(--gravando-ou-ao-vivo); color: #FFFFFF; box-shadow: var(--tecla-sombra), 0 0 14px rgba(240, 80, 70, .5); }
+.tecla.segurada { background: var(--destaque-fundo); color: var(--texto-no-destaque); }
+.programa[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--destaque), 0 0 14px rgba(252, 119, 60, .35); }
+
+.logo { display: grid; place-items: center; font-weight: 600; color: var(--texto-secundario); }
+.logo svg { color: var(--tecla-texto); }
+.logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Botão giratório: disco de metal com borda serrilhada. As medidas acompanham --lado. */
+.giratorio {
+  --arco: 0deg; position: relative; flex: none; width: var(--lado); height: var(--lado); border-radius: 50%;
+  background: conic-gradient(from 210deg, var(--destaque) 0deg var(--arco), #0B0D10 var(--arco) 300deg, transparent 300deg);
+}
+.giratorio > * { position: absolute; border-radius: 50%; pointer-events: none; }
+.giratorio .vao { inset: 4.4%; background: var(--giratorio-vao, var(--bandeja-das-teclas)); }
+.giratorio .borda {
+  inset: 9.4%; box-shadow: 0 8px 14px rgba(0, 0, 0, .8), inset 0 1px 1px rgba(255, 255, 255, .35);
+  background: radial-gradient(circle, transparent 62%, rgba(0, 0, 0, .35) 71%), repeating-conic-gradient(#565D6A 0deg 2deg, #1C2026 2deg 5deg);
+}
+.giratorio .disco {
+  inset: 16.25%; box-shadow: 0 0 0 1px #14171B, inset 0 1px 1px rgba(255, 255, 255, .2);
+  background: var(--grao), conic-gradient(from 20deg, #2A2F37, #4A515D 12%, #2A2F37 25%, #3D434E 38%, #262A32 50%, #4A515D 62%, #2A2F37 75%, #3D434E 88%, #2A2F37);
+}
+.giratorio .disco::after {
+  content: ''; position: absolute; left: 47.2%; top: 7.4%; width: 5.6%; height: 20.4%; border-radius: 3px; background: var(--destaque);
+}
+
+/* Telas de conexão */
+.cartao { background: var(--pc-painel); border: 1px solid var(--pc-linha); border-radius: 10px; }
+.principal {
+  display: flex; align-items: center; border: 0; background: var(--destaque-fundo); color: var(--texto-no-destaque);
+  text-decoration: none; font-weight: 500;
+}

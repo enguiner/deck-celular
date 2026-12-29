@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.deck.celular">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Vibração curta a cada toque. -->
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <!-- Para o aplicativo atualizar a si mesmo com o pacote que vem do computador. -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+  <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
+  <!-- Sem backup: a chave que autoriza este celular não pode ir para a nuvem.
+       Tráfego sem HTTPS liberado porque a conversa é só com o computador, dentro da rede da casa. -->
+  <application
+      android:label="Deck"
+      android:icon="@mipmap/icone"
+      android:theme="@style/Deck"
+      android:allowBackup="false"
+      android:usesCleartextTraffic="true">
+    <activity
+        android:name=".TelaPrincipal"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:screenOrientation="sensorLandscape"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

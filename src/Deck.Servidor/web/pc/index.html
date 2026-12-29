@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/comum/cores.css">
+<link rel="stylesheet" href="/comum/base.css">
+<link rel="stylesheet" href="/pc/arquivos/pc.css">
+<script type="module" src="/pc/arquivos/pc.js"></script>
+</head>
+<body>
+<div id="tela">
+  <main>
+    <div class="area">
+      <div class="topo">
+        <h1 id="titulo"></h1>
+        <div class="links">
+          <span class="situacao"><span id="luz" aria-hidden="true"></span><span id="celulares" aria-live="polite"></span></span>
+          <button id="abrir-celulares">Ver celulares</button>
+          <a href="/pc/conectar">Conectar celular</a>
+          <a href="/pc/instalar">Instalar no celular</a>
+        </div>
+      </div>
+      <p id="rede" role="status" hidden>A rede deste PC está marcada como pública, e o celular pode não conseguir entrar. Se for a sua rede de casa ou do trabalho, mude para Rede privada. <button id="abrir-rede">Abrir a configuração</button></p>
+      <div class="caixa"><div id="deck"></div></div>
+      <div id="paginas"></div>
+      <div class="links">
+        <button id="desfazer">Desfazer</button>
+        <button id="abrir-adicionar">Adicionar programa</button>
+        <button id="trocar-logo">Trocar logo</button>
+        <button id="troca"></button>
+        <button id="remover-programa">Remover programa</button>
+        <button id="remover-pagina">Remover página</button>
+        <button id="exportar">Exportar teclas</button>
+        <button id="importar">Importar teclas</button>
+      </div>
+    </div>
+    <section id="painel-giratorio" class="ajuste" aria-label="Ajustes do botão giratório" hidden>
+      <div class="giratorio" aria-hidden="true"><div class="vao"></div><div class="borda"></div><div class="disco"></div></div>
+      <div class="campos">
+        <div id="funcoes" class="escolhas" role="group" aria-label="Funções do giratório"></div>
+        <div class="linha tres">
+          <label>Nome da função<input id="funcao-nome" type="text" maxlength="12" autocomplete="off" spellcheck="false"></label>
+          <label>Girar para a esquerda<input id="funcao-esquerda" type="text" maxlength="200" autocomplete="off" spellcheck="false"></label>
+          <label>Girar para a direita<input id="funcao-direita" type="text" maxlength="200" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="rodape">
+          <label class="sensibilidade">Sensibilidade<input id="sensibilidade" type="range" min="1" max="5"><span id="sensibilidade-nome"></span></label>
+          <p class="recado" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <section id="painel-tecla" class="ajuste" aria-label="Tecla escolhida" hidden>
+      <div id="amostra" class="tecla"></div>
+      <div class="campos">
+        <div id="gestos" class="escolhas" role="group" aria-label="Gesto">
+          <button data-gesto="toque">Tocar</button>
+          <button data-gesto="duplo">Tocar duas vezes</button>
+          <button data-gesto="segurar">Segurar</button>
+        </div>
+        <div class="linha">
+          <label>Título<input id="nome" type="text" maxlength="30" autocomplete="off" spellcheck="false"></label>
+          <label>Atalho ou comando<input id="valor" type="text" maxlength="200" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="rodape">
+          <p class="recado" aria-live="polite"></p>
+          <div class="links">
+            <button id="gravar">Gravar atalho</button>
+            <button id="testar">Testar no PC</button>
+            <button id="limpar">Limpar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <aside aria-label="Ações">
+    <label class="busca">Ações<input id="procurada" type="text" placeholder="Buscar ação" autocomplete="off" spellcheck="false"></label>
+    <p>Arraste uma ação até a tecla, ou escolha a tecla e clique na ação.</p>
+    <div id="acoes"></div>
+  </aside>
+</div>
+<dialog id="adicionar" aria-labelledby="adicionar-titulo">
+  <div class="topo"><h1 id="adicionar-titulo">Adicionar programa</h1><button id="fechar-adicionar" class="cinza">Fechar</button></div>
+  <label>Buscar entre os programas deste computador<input id="procurado" type="text" autocomplete="off" spellcheck="false"></label>
+  <div id="achados" class="lista"></div>
+  <p>Não apareceu? Digite o nome do programa. Enquanto um programa não tem botões próprios, o celular mostra os botões gerais.</p>
+</dialog>
+<dialog id="lista-celulares" aria-labelledby="celulares-titulo">
+  <div class="topo"><h1 id="celulares-titulo">Celulares autorizados</h1><button id="fechar-celulares" class="cinza">Fechar</button></div>
+  <div id="autorizados" class="lista" aria-live="polite"></div>
+  <p>Um celular removido só volta com um código novo.</p>
+</dialog>
+</body>
+</html>

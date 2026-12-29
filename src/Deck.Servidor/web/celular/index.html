@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR" data-versao="{{versao}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Deck</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/comum/cores.css">
+<link rel="stylesheet" href="/comum/base.css">
+<link rel="stylesheet" href="/celular/celular.css">
+<script type="module" src="/celular/celular.js"></script>
+</head>
+<body>
+
+<div id="palco">
+
+<main id="tela-deck" hidden>
+  <h1 class="so-leitor">Deck de atalhos</h1>
+  <div class="partes">
+    <nav id="programas" class="bandeja" aria-label="Programas"></nav>
+    <section id="opcoes" class="bandeja" aria-label="Opções do programa"></section>
+    <section id="lateral" class="bandeja" aria-label="Botão giratório">
+      <div id="visor"><span id="funcao"></span><span id="leitura"></span></div>
+      <div id="giratorio" class="giratorio"><div class="vao"></div><div class="borda"></div><div class="disco" id="disco"></div></div>
+      <div id="funcoes" role="group" aria-label="Função do botão giratório"></div>
+      <div class="passos">
+        <button id="menos" class="tecla" aria-label="Um passo para trás">−</button>
+        <button id="mais" class="tecla" aria-label="Um passo para a frente">+</button>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <span id="ligacao"><span class="luz" aria-hidden="true"></span><span id="ligacao-texto">Conectado</span><button id="tela-cheia" aria-label="Usar a tela cheia" hidden></button></span>
+    <span id="paginas"></span>
+    <span id="aviso" aria-live="polite"></span>
+  </footer>
+</main>
+
+<main id="tela-codigo" hidden>
+  <section class="texto">
+    <div>
+      <h1>Digite o código que aparece no computador</h1>
+      <p>O celular e o computador precisam estar no mesmo Wi-Fi.</p>
+    </div>
+    <div id="casas" aria-label="Código digitado"></div>
+    <div class="rodape">
+      <button id="conectar" class="principal" hidden>Conectar</button>
+      <p id="dica" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="teclado" aria-label="Teclado numérico"></section>
+</main>
+
+<main id="tela-sem-conexao" hidden>
+  <div>
+    <h1>O computador não respondeu</h1>
+    <p>Os botões ficam travados até a conexão voltar, para nenhum comando sair atrasado.</p>
+  </div>
+  <ul>
+    <li class="cartao">O computador está ligado e fora do modo de suspensão?</li>
+    <li class="cartao">O programa do deck está aberto, perto do relógio do Windows?</li>
+    <li class="cartao">O celular está no mesmo Wi-Fi do computador?</li>
+  </ul>
+  <div class="acoes">
+    <button id="tentar" class="principal">Tentar de novo</button>
+    <a id="outro-codigo" href="#codigo">Usar outro código</a>
+  </div>
+</main>
+
+</div>
+
+<div id="girar" role="alert">
+  <svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v9H3zM18 12.5v0M8 4a8 8 0 0 1 8 0M16 1.500V4h-2.500"></path></svg>
+  <h1>Deite o celular</h1>
+  <p>O deck funciona com o celular deitado na mesa.</p>
+</div>
+
+</body>
+</html>

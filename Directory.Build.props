@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>0.11.1</Version>
+    <!-- O programa não leva o caminho da pasta em que foi compilado. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/deck/</PathMap>
+  </PropertyGroup>
+</Project>

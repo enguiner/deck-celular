@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+    <ProjectReference Include="../Deck.Dominio/Deck.Dominio.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="web/**" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Gerado por src/Deck.Android/montar.ps1. Sem ele, o Deck funciona e só não oferece o aplicativo. -->
+    <EmbeddedResource Include="aplicativo/Deck.apk" LogicalName="aplicativo/Deck.apk" Condition="Exists('aplicativo/Deck.apk')" />
+    <EmbeddedResource Include="aplicativo/versao.txt" LogicalName="aplicativo/versao.txt" Condition="Exists('aplicativo/versao.txt')" />
+    <EmbeddedResource Include="../../dados/*.json" LogicalName="dados/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

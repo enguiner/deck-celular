@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar celular</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/comum/cores.css">
+<link rel="stylesheet" href="/comum/base.css">
+<link rel="stylesheet" href="/pc/arquivos/conectar.css">
+<script type="module" src="/pc/arquivos/conectar.js"></script>
+</head>
+<body>
+<main>
+  <h1>Conectar celular</h1>
+  <div class="meio">
+    <div class="cartao" id="quadro"><img id="qr" alt="QR Code com o endereço do deck" hidden><span id="sem-rede" hidden>Ligue o Wi-Fi do computador</span></div>
+    <div class="passos">
+      <p class="primeiro">Aponte a câmera do celular para o QR Code. A tela do deck abre no navegador.</p>
+      <div>
+        <p class="segundo">Depois, digite este código no celular:</p>
+        <div id="codigo" class="cartao" aria-live="polite">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+  <div class="fim">
+    <p>Só celulares com o código conseguem controlar este computador. Ele muda a cada conexão.</p>
+    <a class="principal" href="/pc/">Voltar aos botões</a>
+  </div>
+</main>
+</body>
+</html>
