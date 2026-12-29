@@ -1,4 +1,4 @@
-import { ICONES, PROGRAMAS } from './dados-do-painel.js';
+import { ICONES, PROGRAMAS } from './dados-do-painel.js?v=3';
 
 const TEMPO_PARA_SEGURAR = 450; // ms
 const GRAUS_POR_PASSO = 15;
