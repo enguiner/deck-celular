@@ -25,7 +25,8 @@ Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celu
 - **Mudar sozinho.** Abriu o Premiere, aparecem os botões do Premiere. Abriu um programa sem perfil, aparecem copiar, colar e desfazer.
 - **Mais de uma ação por tecla.** Toque, toque duas vezes ou segure. Tocar em "Cortar" corta o clipe; segurar corta todas as faixas.
 - **Botão giratório.** Gire com o dedo para mover a agulha, dar zoom ou mudar o volume.
-- **Abrir no navegador.** Aponte a câmera para o QR Code e pronto: nada para instalar no celular.
+- **Abrir aplicativos.** Uma área só com os seus programas: toque no logo para abrir ou trazer para a frente.
+- **Abrir no navegador.** Aponte a câmera para o QR Code e pronto: nada para instalar no celular. Se preferir, há um aplicativo para Android, que recebe as novidades pelo próprio Wi-Fi.
 - **Ficar na sua rede.** Funciona pelo Wi-Fi local; o cabo USB no Android vem depois. Só entra o celular que digitar o código mostrado no PC.
 
 ## Botões que já vêm prontos
@@ -42,7 +43,7 @@ A lista completa está em [`dados/perfis-iniciais.json`](dados/perfis-iniciais.j
 
 ## Monte do seu jeito
 
-No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece em cada gesto.
+No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece em cada gesto. Depois, guarde as suas teclas em um arquivo para usar em outro computador.
 
 ![Editor do Deck no PC, com o painel no centro e a lista de ações à direita](design/divulgacao/editor.png)
 
@@ -55,6 +56,10 @@ No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece e
 - [x] Enviar atalhos e trocar de botões sozinho
 - [x] Editor de botões no PC
 - [x] Botão giratório
+- [x] Aplicativo para Android, com atualização pelo Wi-Fi
+- [x] Área para abrir aplicativos
+- [x] Exportar e importar as teclas
+- [x] Abrir junto com o Windows
 - [ ] Tempo real da agulha do Premiere (em teste)
 - [ ] Ligação por cabo USB no Android
 - [ ] Publicar o código e o instalador
@@ -71,7 +76,7 @@ No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece e
 <summary><strong>Tecnologia e limites conhecidos</strong></summary>
 
 - **No PC:** C# com .NET 10 e ASP.NET Core, em um único `.exe`.
-- **No celular:** HTML, CSS e JavaScript, direto no navegador.
+- **No celular:** HTML, CSS e JavaScript, direto no navegador ou no aplicativo para Android.
 - **Conexão:** HTTP local, sem criptografia. Use somente em redes de confiança.
 - **iPhone:** só pelo navegador, no Wi-Fi.
 
