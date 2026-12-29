@@ -1,4 +1,4 @@
-![Celular deitado mostrando o painel do Deck, com teclas de atalho e um botão giratório](design/divulgacao/capa.jpg)
+![Celular deitado mostrando o painel do Deck, com teclas de atalho e um botão giratório](design/divulgacao/capa-deck.jpg)
 
 # Deck
 
