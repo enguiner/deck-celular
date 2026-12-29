@@ -14,7 +14,14 @@ Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celu
 
 ## Baixar
 
-**[Baixar o Deck para Windows](https://github.com/enguiner/deck-celular/releases/latest/download/Deck.exe)** (64 bits, cerca de 60 MB)
+Escolha o que você quer:
+
+| Quero... | Baixe | Para quem é |
+|---|---|---|
+| **Usar o Deck** | **[Instalador para Windows](https://github.com/enguiner/deck-celular/releases/latest/download/Deck.exe)** (64 bits, cerca de 60 MB) | Quem quer testar, sem programar |
+| **Fazer a minha versão** | **[Código em ZIP](https://github.com/enguiner/deck-celular/archive/refs/heads/main.zip)** | Quem quer mudar o programa |
+
+### Instalador
 
 1. Abra o `Deck.exe` e clique em **Instalar**.
 2. Quando o Windows perguntar sobre a rede, permita somente em **redes privadas**.
@@ -24,9 +31,9 @@ Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celu
 
 O passo a passo completo está no [guia](GUIA.md). Todas as versões ficam na [página de versões](https://github.com/enguiner/deck-celular/releases).
 
-## Faça a sua versão
+### Código
 
-O código é aberto. Clique em **Fork**, mude o que quiser e gere o seu próprio Deck. O [guia](GUIA.md#fazer-a-sua-versão) mostra como compilar e onde fica cada parte.
+O código é aberto. Baixe o ZIP ou clique em **Fork**, mude o que quiser e gere o seu próprio Deck. O [guia](GUIA.md#fazer-a-sua-versão) mostra como compilar e onde fica cada parte.
 
 ## Veja o painel em ação
 
