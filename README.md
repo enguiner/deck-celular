@@ -1,45 +1,84 @@
+![Celular deitado mostrando o painel do Deck, com teclas de atalho e um botão giratório](design/divulgacao/capa.jpg)
+
 # Deck
 
 **Seu celular parado na mesa pode virar o melhor atalho do seu PC.**
 
-Corte no Premiere, troque de cena no OBS e gire o zoom com o dedo. O Deck é um projeto aberto de painel de botões para Windows que muda sozinho conforme o programa que você está usando. Sem comprar aparelho, sem nuvem e sem criar conta.
+Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck é um painel de botões para Windows que muda sozinho conforme o programa que você está usando. Sem comprar aparelho, sem nuvem e sem criar conta.
 
-> **Situação: em projeto.** O design, os perfis de botões e as instruções de construção estão prontos. O aplicativo ainda não foi programado, então não há nada para instalar.
+![Situação: em construção](https://img.shields.io/badge/situação-em_construção-FC773C)
+![Sistema: Windows](https://img.shields.io/badge/PC-Windows-3A3F4A)
+[![Licença: MIT](https://img.shields.io/badge/licença-MIT-3A3F4A)](LICENSE)
 
-![Tela do celular com as teclas](design/telas/celular-teclas.png)
+> **Ainda não dá para instalar.** O design, os botões e a especificação estão prontos. O próximo passo é programar.
 
-## A ideia
+## Veja o painel em ação
 
-- O celular fica deitado na mesa e abre o painel no navegador, sem instalar nada nele.
-- O PC roda um programa leve, com ícone perto do relógio.
-- Os botões mudam conforme o programa aberto: Premiere, Affinity, Illustrator, Windows, OBS e outros.
-- Cada tecla aceita tocar, tocar duas vezes ou segurar, e há um botão giratório.
-- Tudo funciona no Wi-Fi local ou por cabo USB no Android, sem nuvem nem conta.
+![Demonstração: uma tecla é tocada e depois segurada, o painel troca para o OBS e para o Windows, e o botão giratório muda o volume](design/divulgacao/demo.gif)
 
-![Editor de botões no PC](design/telas/pc-botao-giratorio.png)
+<sub>Animação feita com o protótipo do design. No aplicativo, cada tecla de programa vai mostrar o logo instalado no seu PC.</sub>
 
-## O que há aqui
+## O que ele vai fazer
 
-| Caminho | Conteúdo |
+- **Mudar sozinho.** Abriu o Premiere, aparecem os botões do Premiere. Abriu um programa sem perfil, aparecem copiar, colar e desfazer.
+- **Mais de uma ação por tecla.** Toque, toque duas vezes ou segure. Tocar em "Cortar" corta o clipe; segurar corta todas as faixas.
+- **Botão giratório.** Gire com o dedo para mover a agulha, dar zoom ou mudar o volume.
+- **Abrir no navegador.** Aponte a câmera para o QR Code e pronto: nada para instalar no celular.
+- **Ficar na sua rede.** Wi-Fi local ou cabo USB no Android. Só entra o celular que digitar o código mostrado no PC.
+
+## Botões que já vêm prontos
+
+| Programa | Alguns botões | Giratório |
+|---|---|---|
+| **Premiere** | Cortar, Apagar e juntar, Marcador, Velocidade, Exportar | Agulha, Zoom, Áudio |
+| **OBS** | Câmera, Tela do PC, Microfone mudo, Gravar, Entrar ao vivo | Mic, PC, Música |
+| **Illustrator** | Caneta, Formas, Agrupar, Criar contornos, Exportar telas | Zoom, Pincel, Mover |
+| **Affinity** | Caneta, Formas, Agrupar, Converter em curvas, Exportar | Zoom, Pincel, Mover |
+| **Windows** | Downloads, Navegador, Tocar e pausar, Sem som, Bloquear PC | Volume, Rolar, Zoom |
+
+A lista completa está em [`dados/perfis-iniciais.json`](dados/perfis-iniciais.json). Os atalhos ainda serão testados em cada programa.
+
+## Monte do seu jeito
+
+No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece em cada gesto.
+
+![Editor do Deck no PC, com o painel no centro e a lista de ações à direita](design/telas/pc-tecla-escolhida.png)
+
+## Em que pé está
+
+- [x] Design do celular e do PC
+- [x] Botões iniciais dos programas
+- [x] Especificação técnica e regras de segurança
+- [ ] Ligar o celular ao PC por QR Code, Wi-Fi e cabo
+- [ ] Enviar atalhos e trocar de perfil sozinho
+- [ ] Editor de botões no PC
+- [ ] Botão giratório e integração com o Premiere
+- [ ] Controle do OBS
+- [ ] Montar botões com ajuda de IA
+
+## Quer participar?
+
+- **Usa outro programa?** [Conte quais botões fariam falta](../../issues/new).
+- **Programa em C# ou JavaScript?** Comece pelo [`INSTRUCOES.md`](INSTRUCOES.md), que explica as etapas, a tecnologia e os testes. O [`PASSAGEM.md`](PASSAGEM.md) mostra onde o trabalho parou.
+- **Quer acompanhar?** Clique em **Star** no alto da página para achar o projeto depois.
+
+<details>
+<summary><strong>Tecnologia e limites conhecidos</strong></summary>
+
+- **No PC:** C# com .NET 10 e ASP.NET Core, em um único `.exe`.
+- **No celular:** HTML, CSS e JavaScript, direto no navegador.
+- **Conexão:** será HTTP local, sem criptografia. Use somente em redes de confiança.
+- **iPhone:** só Wi-Fi na primeira versão.
+
+| Pasta | Conteúdo |
 |---|---|
-| [`INSTRUCOES.md`](INSTRUCOES.md) | Especificação completa: etapas, tecnologia, segurança e testes |
-| [`PASSAGEM.md`](PASSAGEM.md) | Onde o trabalho parou e as decisões tomadas |
-| `design/` | Telas, código do protótipo e texturas |
-| `dados/` | Perfis, atalhos, ícones e cores |
+| `design/` | Telas, protótipo, texturas e imagens de divulgação |
+| `dados/` | Botões, atalhos, ícones e cores |
 
-## Próximos passos
-
-1. Ligar o celular ao PC por QR Code e código de 4 números.
-2. Enviar atalhos e trocar de perfil conforme o programa aberto.
-3. Editor de botões no PC, giratório e OBS.
-
-A tecnologia prevista é C# com .NET 10, ASP.NET Core e páginas em HTML, CSS e JavaScript.
-
-## Limites conhecidos
-
-- Os atalhos dos perfis ainda não foram testados nos programas.
-- A conexão local prevista é HTTP, sem criptografia. Use somente em redes de confiança.
+</details>
 
 ## Licença
 
-Criado por Enguiner. Licença [MIT](LICENSE). Premiere, Illustrator, Affinity, OBS, Windows e Stream Deck são marcas de seus donos. Este projeto não tem vínculo com eles.
+Criado por Enguiner, com licença [MIT](LICENSE): use, mude e compartilhe, mantendo o crédito.
+
+<sub>Premiere, Illustrator, Affinity, OBS e Windows são marcas de seus donos. Este projeto não tem vínculo com eles.</sub>
