@@ -1,0 +1,28 @@
+@font-face{font-family:Inter;src:url(fontes/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --fundo:#1A1D22;--superficie:#242830;--linha:#373C46;--texto:#EEF0F3;--suave:#C3CAD5;--laranja:#FC773C;--laranja-fundo:linear-gradient(180deg,#FF8248,#EE6B33);--tinta:#17181B;
+  --grao:url(img/grao.png) 0 0/64px 64px;--metal:url(img/metal.png) 0 0/240px 96px;
+  --tecla:var(--grao),radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),linear-gradient(180deg,#3A3F4A,#242830);
+  --tecla-solta:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.28),0 0 0 1px #0E1014,0 4px 6px rgba(0,0,0,.55);
+  --tecla-apertada:inset 0 2px 6px rgba(0,0,0,.6),0 0 0 1px #12151A,0 1px 0 rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid #FFC9AE;outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,76px);font-weight:700;max-width:14ch}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+.faixa{max-width:1120px;margin:0 auto;padding:0 24px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.marca{font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.topo nav a{color:var(--suave);text-decoration:none;padding:12px 0 12px 22px;display:inline-block}
+.topo nav a:hover{color:#fff}
+.abertura{padding-top:clamp(28px,5vw,64px);padding-bottom:36px}
+.abertura p{max-width:56ch;margin-top:22px;color:var(--suave);font-size:19px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.botao{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:var(--laranja-fundo);color:var(--tinta);font-weight:600;text-decoration:none}
+.botao:hover{filter:brightness(1.07)}
+.situacao{color:var(--suave);font-size:15px}
