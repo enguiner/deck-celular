@@ -6,6 +6,8 @@
 
 Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celular é um painel de atalhos para Windows, no estilo do Stream Deck, que muda sozinho conforme o programa que você está usando. Sem comprar aparelho, sem nuvem e sem criar conta.
 
+**[Teste o painel no site do Deck Celular](https://enguiner.github.io/deck-celular/)**
+
 ![Situação: em construção](https://img.shields.io/badge/situação-em_construção-FC773C)
 ![Sistema: Windows](https://img.shields.io/badge/PC-Windows-3A3F4A)
 [![Licença: MIT](https://img.shields.io/badge/licença-MIT-3A3F4A)](LICENSE)
