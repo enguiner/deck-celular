@@ -8,11 +8,11 @@ Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celu
 
 **[Teste o painel no site do Deck Celular](https://enguiner.github.io/deck-celular/)**
 
-![Situação: em construção](https://img.shields.io/badge/situação-em_construção-FC773C)
+![Situação: em testes](https://img.shields.io/badge/situação-em_testes-FC773C)
 ![Sistema: Windows](https://img.shields.io/badge/PC-Windows-3A3F4A)
 [![Licença: MIT](https://img.shields.io/badge/licença-MIT-3A3F4A)](LICENSE)
 
-> **Ainda não dá para instalar.** O design, os botões e a especificação estão prontos. O próximo passo é programar.
+> **Ainda não dá para baixar.** O aplicativo já funciona e está em testes. O código e o instalador ainda não foram publicados aqui.
 
 ## Veja o painel em ação
 
@@ -20,13 +20,13 @@ Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celu
 
 <sub>Animação feita com o protótipo do design. No aplicativo, cada tecla de programa vai mostrar o logo instalado no seu PC.</sub>
 
-## O que ele vai fazer
+## O que ele faz
 
 - **Mudar sozinho.** Abriu o Premiere, aparecem os botões do Premiere. Abriu um programa sem perfil, aparecem copiar, colar e desfazer.
 - **Mais de uma ação por tecla.** Toque, toque duas vezes ou segure. Tocar em "Cortar" corta o clipe; segurar corta todas as faixas.
 - **Botão giratório.** Gire com o dedo para mover a agulha, dar zoom ou mudar o volume.
 - **Abrir no navegador.** Aponte a câmera para o QR Code e pronto: nada para instalar no celular.
-- **Ficar na sua rede.** Wi-Fi local ou cabo USB no Android. Só entra o celular que digitar o código mostrado no PC.
+- **Ficar na sua rede.** Funciona pelo Wi-Fi local; o cabo USB no Android vem depois. Só entra o celular que digitar o código mostrado no PC.
 
 ## Botões que já vêm prontos
 
@@ -38,7 +38,7 @@ Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celu
 | **Affinity** | Caneta, Formas, Agrupar, Converter em curvas, Exportar | Zoom, Pincel, Mover |
 | **Windows** | Downloads, Navegador, Tocar e pausar, Sem som, Bloquear PC | Volume, Rolar, Zoom |
 
-A lista completa está em [`dados/perfis-iniciais.json`](dados/perfis-iniciais.json). Os atalhos ainda serão testados em cada programa.
+A lista completa está em [`dados/perfis-iniciais.json`](dados/perfis-iniciais.json). Alguns atalhos ainda estão sendo conferidos.
 
 ## Monte do seu jeito
 
@@ -51,10 +51,13 @@ No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece e
 - [x] Design do celular e do PC
 - [x] Botões iniciais dos programas
 - [x] Especificação técnica e regras de segurança
-- [ ] Ligar o celular ao PC por QR Code, Wi-Fi e cabo
-- [ ] Enviar atalhos e trocar de perfil sozinho
-- [ ] Editor de botões no PC
-- [ ] Botão giratório e integração com o Premiere
+- [x] Ligar o celular ao PC por QR Code e Wi-Fi
+- [x] Enviar atalhos e trocar de botões sozinho
+- [x] Editor de botões no PC
+- [x] Botão giratório
+- [ ] Tempo real da agulha do Premiere (em teste)
+- [ ] Ligação por cabo USB no Android
+- [ ] Publicar o código e o instalador
 - [ ] Controle do OBS
 - [ ] Montar botões com ajuda de IA
 
@@ -69,8 +72,8 @@ No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece e
 
 - **No PC:** C# com .NET 10 e ASP.NET Core, em um único `.exe`.
 - **No celular:** HTML, CSS e JavaScript, direto no navegador.
-- **Conexão:** será HTTP local, sem criptografia. Use somente em redes de confiança.
-- **iPhone:** só Wi-Fi na primeira versão.
+- **Conexão:** HTTP local, sem criptografia. Use somente em redes de confiança.
+- **iPhone:** só pelo navegador, no Wi-Fi.
 
 | Pasta | Conteúdo |
 |---|---|

@@ -2,7 +2,7 @@
 
 **Pronto:** design aprovado para referência, dados iniciais e instruções.
 **Em andamento:** nada.
-**Próximo:** etapa 1 de `INSTRUCOES.md`.
+**Próximo:** publicar aqui o código do aplicativo, que já funciona e está em testes.
 
 ## Decisões
 (anote aqui a data, a decisão e o motivo)
