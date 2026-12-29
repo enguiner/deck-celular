@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conectar ao PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1E1C}a:hover{color:#000}
+button:focus-visible,a:focus-visible{outline:3px solid #6A808E;outline-offset:2px}
+</style>
+</helmet>
+<main style="width: 844px; height: 390px; box-sizing: border-box; padding: 24px 28px; background: {{ th.bg }}; color: {{ th.text }}; font-family: 'Inter', sans-serif; display: flex; gap: 48px">
+<section style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
+<div>
+<h1 style="margin: 0 0 8px; font: 500 30px/1.1 'Montserrat', sans-serif">Digite o código que aparece no computador</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.4">O celular e o computador precisam estar no mesmo Wi-Fi.</p>
+</div>
+<div aria-label="Código digitado" style="display: flex; gap: 10px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="4">
+<div style="width: 68px; height: 84px; border-radius: 10px; background: {{ th.inp }}; border: 1px solid {{ th.line }}; box-sizing: border-box; color: {{ th.acc }}; display: grid; place-items: center; font: 500 40px 'Inter', sans-serif; box-shadow: {{ c.ring }}">{{ c.v }}</div>
+</sc-for>
+</div>
+<div style="height: 52px; display: flex; align-items: center">
+<sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
+<a href="{{ lk.main }}" style="display: flex; align-items: center; height: 52px; padding: 0 36px; box-sizing: border-box; border-radius: 26px; background: {{ th.prim }}; color: #FFFFFF; box-shadow: {{ th.sh }}; text-decoration: none; font: 500 18px 'Inter', sans-serif">Conectar</a>
+</sc-if>
+<sc-if value="{{ missing }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 16px">{{ hint }}</p>
+</sc-if>
+</div>
+</section>
+<section aria-label="Teclado numérico" style="width: 330px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ pad }}" as="n" hint-placeholder-count="12">
+<button onClick="{{ n.press }}" style="border: 1px solid {{ n.edge }}; border-radius: 10px; padding: 0; background: {{ n.bg }}; color: {{ n.fg }}; box-shadow: {{ th.sh }}; font: 500 {{ n.size }} 'Inter', sans-serif; cursor: pointer">{{ n.v }}</button>
+</sc-for>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":844,"height":390}}'>
+const TH={
+claro:{bg:'#F2F2EA',card:'#F5F5EE',line:'#C4CBCC',text:'#1F262B',prim:'#4B6071',acc:'#4B6071',sec:'#C9D1D3',secl:'#B0BABC',inp:'#E3E7EA',fl:'#8A979F',ok:'#CBD7D5',okl:'#B4C2C0',oki:'#2F7D4C',air:'#A8433B',armt:'#8E342D',cs:'light',sh:'0 2px 5px rgba(31,38,43,.16)'},
+escuro:{bg:'#161B1F',card:'#1F262C',line:'#3A4751',text:'#E8ECEC',prim:'#5B7488',acc:'#A9C1D1',sec:'#2F3A42',secl:'#465560',inp:'#2A343B',fl:'#74868F',ok:'#263B38',okl:'#3B5852',oki:'#7CC79A',air:'#B5453C',armt:'#F0A59D',cs:'dark',sh:'0 2px 6px rgba(0,0,0,.45)'}
+};
+class Component extends DCLogic {
+state = {code:'47'};
+renderVals(){
+const dark=this.state.dark??this.props.tema==='escuro',th=TH[dark?'escuro':'claro'],x=dark?'Escuro':'',lk={main:x?'MainEscuro.dc.html':'Main.dc.html',con:'Conectar'+x+'.dc.html',ed:'EditorPC'+x+'.dc.html',cpc:'ConectarPC'+x+'.dc.html'};
+const c=this.state.code,left=4-c.length;
+return {th,lk,
+cells:[0,1,2,3].map(i=>({v:c[i]||'',ring:i===c.length?'0 0 0 2px '+th.prim:th.sh})),
+full:left===0,missing:left>0,hint:left===1?'Falta 1 número':'Faltam '+left+' números',
+pad:['1','2','3','4','5','6','7','8','9','Limpar','0','Apagar'].map(v=>{
+const w=v.length>1;
+return {v,size:w?'15px':'24px',bg:w?th.sec:th.card,fg:th.text,edge:w?th.secl:th.line,
+press:()=>this.setState(s=>({code:v==='Limpar'?'':v==='Apagar'?s.code.slice(0,-1):(s.code+v).slice(0,4)}))};
+})
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sem conexão com o PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4B6071}a:hover{color:#1F262B}
+</style>
+</helmet>
+<main style="width: 844px; height: 390px; box-sizing: border-box; padding: 32px 36px; background: {{ th.bg }}; color: {{ th.text }}; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div>
+<h1 style="margin: 0 0 8px; font: 500 35px/1.1 'Montserrat', sans-serif">O computador não respondeu</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.4">Os botões ficam travados até a conexão voltar, para nenhum comando sair atrasado.</p>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 17px; line-height: 1.35">
+<li style="background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 10px; padding: 16px">O computador está ligado e fora do modo de suspensão?</li>
+<li style="background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 10px; padding: 16px">O programa do deck está aberto, perto do relógio do Windows?</li>
+<li style="background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 10px; padding: 16px">O celular está no mesmo Wi-Fi do computador?</li>
+</ul>
+<div style="display: flex; align-items: center; gap: 28px">
+<a href="{{ lk.main }}" style="display: flex; align-items: center; height: 54px; box-sizing: border-box; padding: 0 36px; border-radius: 27px; background: {{ th.prim }}; color: #FFFFFF; box-shadow: {{ th.sh }}; text-decoration: none; font: 500 18px 'Inter', sans-serif">Tentar de novo</a>
+<a href="{{ lk.con }}" style="color: {{ th.acc }}; padding: 12px 0; font-size: 17px">Usar outro código</a>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":844,"height":390}}'>
+const TH={
+claro:{bg:'#F2F2EA',card:'#F5F5EE',line:'#C4CBCC',text:'#1F262B',prim:'#4B6071',acc:'#4B6071',sec:'#C9D1D3',secl:'#B0BABC',inp:'#E3E7EA',fl:'#8A979F',ok:'#CBD7D5',okl:'#B4C2C0',oki:'#2F7D4C',air:'#A8433B',armt:'#8E342D',cs:'light',sh:'0 2px 5px rgba(31,38,43,.16)'},
+escuro:{bg:'#161B1F',card:'#1F262C',line:'#3A4751',text:'#E8ECEC',prim:'#5B7488',acc:'#A9C1D1',sec:'#2F3A42',secl:'#465560',inp:'#2A343B',fl:'#74868F',ok:'#263B38',okl:'#3B5852',oki:'#7CC79A',air:'#B5453C',armt:'#F0A59D',cs:'dark',sh:'0 2px 6px rgba(0,0,0,.45)'}
+};
+class Component extends DCLogic {
+state={};
+renderVals(){
+const dark=this.state.dark??this.props.tema==='escuro',th=TH[dark?'escuro':'claro'],x=dark?'Escuro':'',lk={main:x?'MainEscuro.dc.html':'Main.dc.html',con:'Conectar'+x+'.dc.html',ed:'EditorPC'+x+'.dc.html',cpc:'ConectarPC'+x+'.dc.html'};
+return {th,lk};
+}
+}
+</script>
+</body>
+</html>

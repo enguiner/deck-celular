@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conectar celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1E1C}a:hover{color:#000}
+</style>
+</helmet>
+<main style="width: 720px; height: 560px; box-sizing: border-box; padding: 40px; background: {{ th.bg }}; color: {{ th.text }}; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font: 500 32px/1.1 'Montserrat', sans-serif">Conectar celular</h1>
+<div style="display: flex; padding: 3px; border-radius: 25px; background: {{ th.sec }}">
+<sc-for list="{{ ways }}" as="w" hint-placeholder-count="3">
+<button onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="flex: 1; min-width: 116px; height: 44px; border: 0; border-radius: 22px; background: {{ w.bg }}; color: {{ w.fg }}; font: 500 14px 'Inter', sans-serif; cursor: pointer">{{ w.name }}</button>
+</sc-for>
+</div></div>
+<sc-if value="{{ wifi }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 40px; align-items: center">
+<div data-picture-slot="contain" style="width: 240px; height: 240px; flex: none; background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; box-sizing: border-box; border-radius: 10px; display: grid; place-items: center; text-align: center; font: 500 16px 'Inter', sans-serif">QR Code</div>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 18px; line-height: 1.35">Aponte a câmera do celular para o QR Code. A tela do deck abre no navegador.</p>
+<div>
+<p style="margin: 0 0 8px; font-size: 16px">Depois, digite este código no celular:</p>
+<div style="display: inline-block; background: {{ th.inp }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; color: {{ th.acc }}; border-radius: 10px; padding: 4px 22px 8px; font: 500 53px/1.1 'Inter', sans-serif; letter-spacing: 10px">4729</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ cabo }}" hint-placeholder-val="{{ false }}">
+<div style="background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 10px; padding: 24px 28px">
+<ol style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.35">
+<li>Ligue o celular Android ao computador com o cabo.</li>
+<li>No celular, toque em Permitir quando aparecer Depuração USB.</li>
+<li>O deck abre sozinho no celular.</li>
+</ol>
+<p style="margin: 20px 0 0; font-size: 16px; line-height: 1.4">Não depende do Wi-Fi e carrega o celular enquanto você trabalha.</p>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px">
+<p style="margin: 0; font-size: 15px; line-height: 1.35">Só celulares com o código conseguem controlar este computador. Ele muda a cada conexão.</p>
+<a href="{{ lk.ed }}" style="flex: none; display: flex; align-items: center; height: 50px; padding: 0 28px; border-radius: 25px; background: {{ th.prim }}; color: #FFFFFF; box-shadow: {{ th.sh }}; text-decoration: none; font: 500 16px 'Inter', sans-serif">Voltar aos botões</a>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":720,"height":560}}'>
+const TH={
+claro:{bg:'#F2F2EA',card:'#F5F5EE',line:'#C4CBCC',text:'#1F262B',prim:'#4B6071',acc:'#4B6071',sec:'#C9D1D3',secl:'#B0BABC',inp:'#E3E7EA',fl:'#8A979F',ok:'#CBD7D5',okl:'#B4C2C0',oki:'#2F7D4C',air:'#A8433B',armt:'#8E342D',cs:'light',sh:'0 2px 5px rgba(31,38,43,.16)'},
+escuro:{bg:'#161B1F',card:'#1F262C',line:'#3A4751',text:'#E8ECEC',prim:'#5B7488',acc:'#A9C1D1',sec:'#2F3A42',secl:'#465560',inp:'#2A343B',fl:'#74868F',ok:'#263B38',okl:'#3B5852',oki:'#7CC79A',air:'#B5453C',armt:'#F0A59D',cs:'dark',sh:'0 2px 6px rgba(0,0,0,.45)'}
+};
+class Component extends DCLogic {
+state={};
+renderVals(){
+const dark=this.state.dark??this.props.tema==='escuro',th=TH[dark?'escuro':'claro'],x=dark?'Escuro':'',lk={main:x?'MainEscuro.dc.html':'Main.dc.html',con:'Conectar'+x+'.dc.html',ed:'EditorPC'+x+'.dc.html',cpc:'ConectarPC'+x+'.dc.html'};
+const c=!!this.state.cabo;
+return {th,lk,wifi:!c,cabo:c,ways:[['Wi-Fi',false],['Cabo USB',true]].map(a=>({name:a[0],on:c===a[1],bg:c===a[1]?th.prim:'transparent',fg:c===a[1]?'#FFFFFF':th.text,pick:()=>this.setState({cabo:a[1]})}))};
+}
+}
+</script>
+</body>
+</html>

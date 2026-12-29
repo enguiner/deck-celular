@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Montar os botões no PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F2EA}
+a{color:#1F262B}a:hover{color:#000}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #6A808E;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: {{ th.bg }}; color: {{ th.text }}; gap: 24px; padding: 28px; font-family: 'Inter', sans-serif; display: flex; flex-wrap: wrap">
+<nav aria-label="Programas" style="flex: 1 0 200px; max-width: 100%; box-sizing: border-box; padding: 22px 16px; background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 12px; font: 500 15px 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .2px">Programas</h2>
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="7">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 44px; border: 0; border-radius: 22px; padding: 0 18px; text-align: left; font: 500 16px 'Inter', sans-serif; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.name }}</button>
+</sc-for>
+<button onClick="{{ openAdd }}" aria-pressed="{{ adding }}" style="height: 46px; margin-top: 8px; border: 1px solid {{ th.fl }}; border-radius: 23px; padding: 0 18px; text-align: left; font: 500 16px 'Inter', sans-serif; cursor: pointer; background: {{ addBg }}; color: {{ addFg }}">+ Adicionar</button>
+<div style="margin-top: auto; padding-top: 24px">
+<h2 style="margin: 0 0 10px; font: 500 15px 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .2px">Aparência</h2>
+<div style="display: flex; padding: 3px; border-radius: 25px; background: {{ th.sec }}">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: {{ m.bg }}; color: {{ m.fg }}; font: 500 14px 'Inter', sans-serif; cursor: pointer">{{ m.name }}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 16px; font-size: 14px; line-height: 1.4">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #3F8F5C"></span>Celular conectado</div>
+<a href="{{ lk.cpc }}" style="display: inline-block; padding: 12px 0; color: {{ th.acc }}">Conectar outro celular</a>
+</div>
+</nav>
+
+<sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; padding: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font: 500 30px/1.1 'Montserrat', sans-serif">Adicionar programa</h1>
+<label style="display: flex; flex-direction: column; gap: 6px; max-width: 560px; font-size: 14px; font-weight: 600">Buscar entre os programas deste computador
+<span style="position: relative; display: block"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ th.acc }}" stroke-width="1.8" stroke-linecap="round" style="position: absolute; left: 14px; top: 14px"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"></path></svg><input type="text" value="{{ q }}" onChange="{{ setQ }}" style="height: 50px; box-sizing: border-box; width: 100%; border: 1px solid {{ th.fl }}; border-radius: 10px; box-shadow: {{ th.sh }}; padding: 0 14px 0 48px; background: {{ th.inp }}; color: {{ th.text }}; font: 400 18px 'Inter', sans-serif"></span></label>
+<div style="max-width: 860px; background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 12px; padding: 4px 20px">
+<sc-for list="{{ found }}" as="f" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 20px; min-height: 64px; border-bottom: 1px solid {{ th.line }}">
+<b style="flex: 0 1 220px; font-size: 18px">{{ f.name }}</b>
+<span style="flex: 1; font-size: 15px">{{ f.info }}</span>
+<button onClick="{{ f.add }}" aria-label="Adicionar {{ f.name }}" style="height: 44px; border: 0; border-radius: 22px; padding: 0 22px; background: {{ th.prim }}; color: #FFFFFF; font: 500 15px 'Inter', sans-serif; cursor: pointer">Adicionar</button>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; max-width: 620px; font-size: 15px; line-height: 1.4">Não apareceu? Digite o nome do programa. Enquanto um programa não tem botões próprios, o celular mostra os botões gerais.</p>
+</main>
+</sc-if>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+<main style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; padding: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<h1 style="margin: 0; font: 500 30px/1.1 'Montserrat', sans-serif">{{ title }}</h1>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 15px"><span id="auto-lb">{{ autoLabel }}</span>
+<button role="switch" aria-checked="{{ auto }}" aria-labelledby="auto-lb" onClick="{{ setAuto }}" style="position: relative; flex: none; width: 88px; height: 44px; border: 0; border-radius: 22px; padding: {{ swPad }}; text-align: {{ swAlign }}; background: {{ swBg }}; color: {{ swFg }}; font: 500 14px 'Inter', sans-serif; cursor: pointer; box-shadow: inset 0 1px 3px rgba(31,38,43,.3)">{{ swTxt }}<span aria-hidden="true" style="position: absolute; top: 5px; left: {{ swLeft }}; width: 34px; height: 34px; border-radius: 50%; background: #f5f5ee; box-shadow: 0 1px 4px rgba(31,38,43,.35)"></span></button></div>
+</div>
+<section aria-label="Pedir a uma IA" style="background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<label for="pedido" style="font-size: 14px; font-weight: 600">Peça o botão que você quer</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<input id="pedido" type="text" value="{{ ask }}" onChange="{{ setAsk }}" style="flex: 1 1 260px; min-width: 0; height: 46px; box-sizing: border-box; border: 1px solid {{ th.fl }}; border-radius: 10px; padding: 0 12px; background: {{ th.inp }}; color: {{ th.text }}; font: 400 16px 'Inter', sans-serif">
+<button onClick="{{ build }}" style="height: 46px; border: 0; border-radius: 23px; padding: 0 22px; background: {{ th.prim }}; color: #FFFFFF; box-shadow: {{ th.sh }}; font: 500 15px 'Inter', sans-serif; cursor: pointer">Montar com IA</button>
+</div>
+<sc-if value="{{ prop }}" hint-placeholder-val="{{ false }}">
+<div style="background: {{ th.ok }}; border: 1px solid {{ th.okl }}; border-radius: 10px; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 14px; line-height: 1.4">
+<div style="flex: 1 1 260px"><b>Salvar e exportar</b><br>Ctrl + S, depois Pausa 0,3 s, depois Ctrl + M. Exemplo fixo do protótipo.</div>
+<div style="display: flex; gap: 10px"><button onClick="{{ drop }}" style="height: 44px; border-radius: 22px; padding: 0 18px; border: 1px solid {{ th.fl }}; background: transparent; color: {{ th.text }}; font: 500 14px 'Inter', sans-serif; cursor: pointer">Descartar</button><button onClick="{{ accept }}" style="height: 44px; border: 0; border-radius: 22px; padding: 0 20px; background: {{ th.prim }}; color: #FFFFFF; font: 500 14px 'Inter', sans-serif; cursor: pointer">Adicionar</button></div>
+</div>
+</sc-if>
+</section>
+<div style="background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 12px; padding: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+<button onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="height: 122px; min-width: 0; border: 1px solid {{ k.line }}; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; cursor: pointer; background: {{ k.bg }}; color: {{ k.fg }}; box-shadow: {{ k.shadow }}">
+<span style="font: 500 17px/1.1 'Inter', sans-serif">{{ k.name }}</span>
+<span style="font: 400 13px/1.35 'Inter', sans-serif; overflow-wrap: anywhere">{{ k.val }}<span style="display: block; font-size: 12px">{{ k.hold }}</span></span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ many }}" hint-placeholder-val="{{ true }}">
+<div style="align-self: center"><div style="display: flex; padding: 3px; border-radius: 25px; background: {{ th.sec }}">
+<sc-for list="{{ pages }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="flex: 1; min-width: 88px; height: 44px; border: 0; border-radius: 22px; background: {{ o.bg }}; color: {{ o.fg }}; font: 500 14px 'Inter', sans-serif; cursor: pointer">{{ o.name }}</button>
+</sc-for>
+</div></div>
+</sc-if>
+<section style="background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 12px; padding: 16px 20px">
+<h2 style="margin: 0 0 10px; font: 500 15px 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .2px">Funções do botão giratório</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 20px; font-size: 14px; line-height: 1.35">
+<sc-for list="{{ dials }}" as="r" hint-placeholder-count="3"><div><b>{{ r.name }}</b><br>{{ r.info }}</div></sc-for>
+</div>
+</section>
+</main>
+
+<aside aria-label="Editar botão" style="flex: 1 0 300px; box-sizing: border-box; padding: 22px 20px; background: {{ th.card }}; border: 1px solid {{ th.line }}; box-shadow: {{ th.sh }}; border-radius: 12px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font: 500 15px 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .2px">Editar botão</h2><button onClick="{{ undo }}" style="height: 44px; border-radius: 22px; padding: 0 18px; border: 1px solid {{ th.fl }}; background: transparent; color: {{ th.text }}; font: 500 14px 'Inter', sans-serif; cursor: pointer">Desfazer</button></div>
+<div style="display: flex; padding: 3px; border-radius: 25px; background: {{ th.sec }}">
+<sc-for list="{{ gests }}" as="e" hint-placeholder-count="3">
+<button onClick="{{ e.pick }}" aria-pressed="{{ e.on }}" style="flex: 1; min-width: 88px; height: 44px; border: 0; border-radius: 22px; background: {{ e.bg }}; color: {{ e.fg }}; font: 500 14px 'Inter', sans-serif; cursor: pointer">{{ e.name }}</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">{{ nameLabel }}
+<input type="text" value="{{ gName }}" onChange="{{ setName }}" style="height: 46px; box-sizing: border-box; width: 100%; border: 1px solid {{ th.fl }}; border-radius: 10px; padding: 0 12px; background: {{ th.inp }}; color: {{ th.text }}; font: 400 16px 'Inter', sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">O que ele faz
+<select value="{{ gAct }}" onChange="{{ setAct }}" style="color-scheme: {{ th.cs }}; height: 46px; box-sizing: border-box; width: 100%; border: 1px solid {{ th.fl }}; border-radius: 10px; padding: 0 10px; background: {{ th.inp }}; color: {{ th.text }}; font: 400 16px 'Inter', sans-serif">
+<option value="Nada">Nada</option>
+<option value="Atalho">Atalho de teclado</option>
+<option value="Programa">Abrir programa</option>
+<option value="Pasta">Abrir pasta</option>
+<option value="Sequência">Sequência de atalhos</option>
+<option value="OBS">Comando do OBS</option>
+</select></label>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><label for="valor">{{ valLabel }}</label>
+<div style="display: flex; gap: 8px"><input id="valor" type="text" value="{{ gVal }}" onChange="{{ setVal }}" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; border: 1px solid {{ th.fl }}; border-radius: 10px; padding: 0 12px; background: {{ th.inp }}; color: {{ th.text }}; font: 400 16px 'Inter', sans-serif">
+<sc-if value="{{ canRec }}" hint-placeholder-val="{{ true }}"><button onClick="{{ recGo }}" onKeyDown="{{ recKey }}" onBlur="{{ recStop }}" aria-pressed="{{ rec }}" style="flex: none; height: 46px; border: 0; border-radius: 23px; padding: 0 16px; background: {{ recBg }}; color: {{ recFg }}; font: 500 14px 'Inter', sans-serif; cursor: pointer">{{ recTxt }}</button></sc-if></div></div>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600">Cor</legend>
+<div style="display: flex; gap: 16px; padding: 4px">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.pick }}" aria-label="{{ c.name }}" aria-pressed="{{ c.on }}" style="width: 44px; height: 44px; border: 1px solid {{ th.fl }}; border-radius: 50%; cursor: pointer; background: {{ c.bg }}; box-shadow: {{ c.ring }}"></button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: flex; gap: 10px">
+<button onClick="{{ left }}" style="flex: 1; height: 46px; border: 1px solid {{ th.fl }}; border-radius: 23px; background: transparent; color: {{ th.text }}; font: 500 15px 'Inter', sans-serif; cursor: pointer">Mover antes</button>
+<button onClick="{{ right }}" style="flex: 1; height: 46px; border: 1px solid {{ th.fl }}; border-radius: 23px; background: transparent; color: {{ th.text }}; font: 500 15px 'Inter', sans-serif; cursor: pointer">Mover depois</button>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<div aria-live="polite" style="display: flex; align-items: center; gap: 12px; background: {{ th.ok }}; border: 1px solid {{ th.okl }}; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.35; box-shadow: {{ th.sh }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><circle cx="12" cy="12" r="12" fill="#3F8F5C"></circle><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ msg }}</span></div>
+<button onClick="{{ test }}" style="height: 50px; border: 0; border-radius: 25px; background: {{ th.prim }}; color: #FFFFFF; box-shadow: {{ th.sh }}; font: 500 17px 'Inter', sans-serif; cursor: pointer">Testar no PC</button>
+</div>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1360,"height":900}}'>
+const TH={
+claro:{bg:'#F2F2EA',card:'#F5F5EE',line:'#C4CBCC',text:'#1F262B',prim:'#4B6071',acc:'#4B6071',sec:'#C9D1D3',secl:'#B0BABC',inp:'#E3E7EA',fl:'#8A979F',ok:'#CBD7D5',okl:'#B4C2C0',oki:'#2F7D4C',air:'#A8433B',armt:'#8E342D',cs:'light',sh:'0 2px 5px rgba(31,38,43,.16)'},
+escuro:{bg:'#161B1F',card:'#1F262C',line:'#3A4751',text:'#E8ECEC',prim:'#5B7488',acc:'#A9C1D1',sec:'#2F3A42',secl:'#465560',inp:'#2A343B',fl:'#74868F',ok:'#263B38',okl:'#3B5852',oki:'#7CC79A',air:'#B5453C',armt:'#F0A59D',cs:'dark',sh:'0 2px 6px rgba(0,0,0,.45)'}
+};
+const A='Atalho';
+const mk=rows=>rows.map(r=>({name:r[0],kind:r[1],val:r[2],act:r[3]||A}));
+const DATA={
+Geral:mk([['Copiar','a','Ctrl + C'],['Colar','a','Ctrl + V'],['Recortar','n','Ctrl + X'],['Itens copiados','n','Win + V'],['Desfazer','w','Ctrl + Z'],['Refazer','w','Ctrl + Y'],['Trocar de janela','n','Alt + Tab'],['Capturar tela','n','Win + Shift + S'],['Imprimir','n','Ctrl + P'],['Tela cheia','n','F11'],['Fechar programa','n','Alt + F4'],['Salvar','g','Ctrl + S']]),
+Premiere:mk([['Cortar','a','Ctrl + K'],['Apagar e juntar','a','Shift + Delete'],['Marcar entrada','n','I'],['Marcar saída','n','O'],['Reproduzir','w','Espaço'],['Seleção','n','V'],['Marcador','n','M'],['Transição','n','Ctrl + D'],['Desfazer','w','Ctrl + Z'],['Texto','n','T'],['Salvar','g','Ctrl + S'],['Exportar','g','Ctrl + M']]),
+Affinity:mk([['Mover','a','V'],['Caneta','a','P'],['Texto','n','T'],['Formas','n','M'],['Agrupar','n','Ctrl + G'],['Duplicar','n','Ctrl + J'],['Bloquear','n','Ctrl + L'],['Ver tudo','n','Ctrl + 0'],['Desfazer','w','Ctrl + Z'],['Converter em curvas','n','Ctrl + Enter'],['Salvar','g','Ctrl + S'],['Exportar','g','Ctrl + Alt + Shift + W']]),
+Illustrator:mk([['Seleção','a','V'],['Caneta','a','P'],['Texto','n','T'],['Formas','n','M'],['Agrupar','n','Ctrl + G'],['Duplicar','n','Ctrl + C, Ctrl + F','Sequência'],['Bloquear','n','Ctrl + 2'],['Ver prancheta','n','Ctrl + 0'],['Desfazer','w','Ctrl + Z'],['Criar contornos','n','Ctrl + Shift + O'],['Salvar','g','Ctrl + S'],['Exportar telas','g','Ctrl + Alt + E']]),
+Windows:mk([['Pasta Criativos','a','Escolher pasta','Pasta'],['Downloads','a','Downloads','Pasta'],['Navegador','n','Chrome','Programa'],['Área de trabalho','n','Win + D'],['Faixa anterior','w','Tecla de mídia: anterior'],['Tocar e pausar','w','Tecla de mídia: tocar'],['Próxima faixa','w','Tecla de mídia: próxima'],['Sem som','n','Tecla de mídia: mudo'],['Capturar tela','n','Win + Shift + S'],['Abrir Premiere','n','Premiere Pro','Programa'],['Abrir Affinity','n','Affinity','Programa'],['Bloquear PC','n','Win + L']]),
+OBS:mk([['Câmera','n','Cena: Câmera','OBS'],['Tela do PC','n','Cena: Tela do PC','OBS'],['Câmera e tela','n','Cena: Câmera e tela','OBS'],['Intervalo','n','Cena: Intervalo','OBS'],['Microfone mudo','n','Mudo: microfone','OBS'],['Som do PC mudo','n','Mudo: som do PC','OBS'],['Transição','n','Fazer transição','OBS'],['Legenda','n','Mostrar fonte: Legenda','OBS'],['Capturar tela','n','Captura de tela','OBS'],['Marcador','n','Criar capítulo','OBS'],['Gravar','n','Iniciar ou parar gravação','OBS'],['Entrar ao vivo','n','Iniciar ou parar transmissão','OBS']])
+};
+const MODEL={
+Word:mk([['Negrito','a','Ctrl + N'],['Itálico','a','Ctrl + I'],['Sublinhado','a','Ctrl + S'],['Selecionar tudo','n','Ctrl + T'],['Copiar','n','Ctrl + C'],['Colar','n','Ctrl + V'],['Localizar','n','Ctrl + L'],['Centralizar','n','Ctrl + E'],['Desfazer','w','Ctrl + Z'],['Refazer','w','Ctrl + Y'],['Imprimir','n','Ctrl + P'],['Salvar','g','Ctrl + B']]),
+Photoshop:mk([['Mover','a','V'],['Pincel','a','B'],['Borracha','n','E'],['Texto','n','T'],['Nova camada','n','Ctrl + Shift + N'],['Duplicar camada','n','Ctrl + J'],['Transformar','n','Ctrl + T'],['Tirar seleção','n','Ctrl + D'],['Desfazer','w','Ctrl + Z'],['Ver tudo','n','Ctrl + 0'],['Salvar','g','Ctrl + S'],['Exportar','g','Ctrl + Alt + Shift + W']]),
+Chrome:mk([['Nova guia','a','Ctrl + T'],['Fechar guia','a','Ctrl + W'],['Reabrir guia','n','Ctrl + Shift + T'],['Próxima guia','n','Ctrl + Tab'],['Voltar','w','Alt + Esquerda'],['Avançar','w','Alt + Direita'],['Recarregar','n','F5'],['Localizar','n','Ctrl + F'],['Endereço','n','Ctrl + L'],['Favoritar','n','Ctrl + D'],['Downloads','n','Ctrl + J'],['Tela cheia','n','F11']])
+};
+const PCS=['CorelDRAW','Photoshop','Word','Excel','Chrome','CapCut','DaVinci Resolve','WhatsApp'];
+const HOLD={
+Geral:{'Copiar':['Copiar tudo','Ctrl + A, Ctrl + C','Sequência'],'Colar':['Sem formato','Ctrl + Shift + V'],'Trocar de janela':['Ver todas','Win + Tab'],'Capturar tela':['Tela inteira','Win + PrtSc']},
+Premiere:{'Cortar':['Todas as faixas','Ctrl + Shift + K'],'Marcar entrada':['Limpar entrada','Ctrl + Shift + I'],'Marcar saída':['Limpar saída','Ctrl + Shift + O'],'Marcador':['Ir ao próximo','Shift + M'],'Transição':['De áudio','Ctrl + Shift + D'],'Desfazer':['Refazer','Ctrl + Shift + Z'],'Salvar':['Salvar como','Ctrl + Shift + S']},
+Affinity:{'Agrupar':['Soltar grupo','Ctrl + Shift + G'],'Bloquear':['Liberar','Ctrl + Shift + L'],'Desfazer':['Refazer','Ctrl + Y'],'Salvar':['Salvar como','Ctrl + Shift + S']},
+Illustrator:{'Agrupar':['Soltar grupo','Ctrl + Shift + G'],'Bloquear':['Liberar','Ctrl + Alt + 2'],'Desfazer':['Refazer','Ctrl + Shift + Z'],'Salvar':['Salvar como','Ctrl + Shift + S']}
+};
+const DIAL={Geral:[['Rolar','a página'],['Zoom','aproximar e afastar'],['Volume','do Windows']],Premiere:[['Agulha','um quadro por passo'],['Zoom','da linha do tempo'],['Áudio','volume do clipe']],Affinity:[['Zoom','aproximar e afastar'],['Pincel','tamanho'],['Mover','objeto, passo a passo']],Illustrator:[['Zoom','aproximar e afastar'],['Pincel','tamanho'],['Mover','objeto, passo a passo']],Windows:[['Volume','do Windows'],['Brilho','da tela'],['Rolar','a página']],OBS:[['Mic','volume do microfone'],['PC','som do computador'],['Música','volume da trilha']]};
+DATA.Premiere.push(...mk([['Aparar início','a','Q'],['Aparar fim','a','W'],['Velocidade','n','Ctrl + R'],['Ativar clipe','n','Shift + E'],['Renderizar','w','Enter'],['Vincular','n','Ctrl + L'],['Agrupar','n','Ctrl + G'],['Colar atributos','n','Ctrl + Alt + V'],['Exportar quadro','n','Ctrl + Shift + E'],['Lâmina','n','C'],['Tela cheia','n','Ctrl + `']]));
+for(const p in HOLD) DATA[p].forEach(k=>{const h=HOLD[p][k.name];if(h)k.segurar={name:h[0],val:h[1],act:h[2]||A};});
+const KEYN={' ':'Espaço',ArrowLeft:'Esquerda',ArrowRight:'Direita',ArrowUp:'Cima',ArrowDown:'Baixo',Escape:'Esc'};
+const CT=th=>({n:[th.card,th.text,th.line,'Neutro'],a:[th.prim,'#FFFFFF',th.prim,'Azul'],g:[th.ok,th.text,th.okl,'Verde'],w:[th.sec,th.text,th.secl,'Cinza']});
+const LAB={Nada:'Valor',Atalho:'Teclas',Programa:'Programa',Pasta:'Pasta','Sequência':'Atalhos, na ordem',OBS:'Comando'};
+class Component extends DCLogic {
+state={p:'Premiere',i:0,pg:0,gest:'toque',rec:false,hist:[],ask:'Salvar o projeto e abrir a exportação',prop:false,data:DATA,auto:{},adding:false,q:'',msg:'O celular atualiza na hora.'};
+keep(s){return [...s.hist.slice(-19),{data:s.data,p:s.p,i:s.i,pg:s.pg}];}
+editG(o){const s=this.state,g=s.gest;if(g==='toque')return this.edit(o);const k=s.data[s.p][s.i];this.edit({[g]:{name:'',act:'Nada',val:'',...(k[g]||{}),...o}});}
+undo(){this.setState(s=>{const h=[...s.hist],l=h.pop();return l?{...l,hist:h,msg:'Última mudança desfeita.'}:{msg:'Não há nada para desfazer.'};});}
+edit(o){this.setState(s=>({hist:this.keep(s),data:{...s.data,[s.p]:s.data[s.p].map((k,j)=>j===s.i?{...k,...o}:k)},msg:'Salvo. O celular já mostra a mudança.'}));}
+move(d){this.setState(s=>{const j=s.i+d,l=[...s.data[s.p]];if(j<0||j>=l.length)return {msg:'O botão já está na ponta.'};[l[s.i],l[j]]=[l[j],l[s.i]];return {hist:this.keep(s),data:{...s.data,[s.p]:l},i:j,pg:Math.floor(j/12),msg:'Posição alterada.'};});}
+add(n){this.setState(s=>({pg:0,data:{...s.data,[n]:(MODEL[n]||DATA.Geral).map(k=>({...k}))},p:n,i:0,adding:false,q:'',msg:n+' já aparece no celular.'}));}
+renderVals(){
+const dark=this.state.dark??this.props.tema==='escuro',th=TH[dark?'escuro':'claro'],x=dark?'Escuro':'',lk={main:x?'MainEscuro.dc.html':'Main.dc.html',con:'Conectar'+x+'.dc.html',ed:'EditorPC'+x+'.dc.html',cpc:'ConectarPC'+x+'.dc.html'};
+const C=CT(th);
+const s=this.state,list=s.data[s.p],cur=list[s.i],d=DIAL[s.p]||DIAL.Geral,G=s.gest==='toque'?cur:(cur[s.gest]||{name:'',act:'Nada',val:''}),pages=Math.ceil(list.length/12),seg=(on,name,pick)=>({name,on,pick,bg:on?th.prim:'transparent',fg:on?'#FFFFFF':th.text}),g=s.p==='Geral',t=s.q.trim(),has=n=>Object.keys(s.data).some(k=>k.toLowerCase()===n.toLowerCase()),auto=s.auto[s.p]!==false;
+return {th,lk,modes:[['Claro',false],['Escuro',true]].map(m=>({name:m[0],on:dark===m[1],bg:dark===m[1]?th.prim:'transparent',fg:dark===m[1]?'#FFFFFF':th.text,pick:()=>this.setState({dark:m[1]})})),
+swBg:auto?th.prim:th.sec,swFg:auto?'#FFFFFF':th.text,swTxt:auto?'Sim':'Não',swPad:auto?'0 0 0 14px':'0 12px 0 0',swAlign:auto?'left':'right',swLeft:auto?'49px':'5px',
+adding:s.adding,editing:!s.adding,q:s.q,setQ:e=>this.setState({q:e.target.value}),openAdd:()=>this.setState({adding:true}),
+addBg:s.adding?th.prim:'transparent',addFg:s.adding?'#FFFFFF':th.text,
+found:PCS.filter(n=>n.toLowerCase().includes(t.toLowerCase())).concat(t&&!PCS.some(n=>n.toLowerCase()===t.toLowerCase())?[t]:[]).filter(n=>!has(n)).map(n=>({name:n,info:MODEL[n]?'12 botões prontos':'Começa com os botões gerais',add:()=>this.add(n)})),
+title:g?'Botões para qualquer programa':'Botões: '+s.p,autoLabel:g?'Usar em todo programa sem botões próprios':'Trocar sozinho quando eu abrir este programa',
+msg:s.msg,valLabel:LAB[G.act],auto,gName:G.name,gAct:G.act,gVal:G.val,
+nameLabel:{toque:'Nome',duplo:'Nome do toque duplo',segurar:'Nome ao segurar'}[s.gest],
+gests:[['toque','Toque'],['duplo','Duplo'],['segurar','Segurar']].map(a=>seg(s.gest===a[0],a[1],()=>this.setState({gest:a[0],rec:false}))),
+many:pages>1,pages:Array.from({length:pages},(_,n)=>seg(n===s.pg,'Página '+(n+1),()=>this.setState({pg:n,i:n*12}))),
+dials:d.map(a=>({name:a[0],info:a[1]})),
+ask:s.ask,setAsk:e=>this.setState({ask:e.target.value}),prop:s.prop,build:()=>this.setState({prop:true}),drop:()=>this.setState({prop:false}),
+accept:()=>this.setState(s=>{const l=[...s.data[s.p],{name:'Salvar e exportar',kind:'g',act:'Sequência',val:'Ctrl + S, Pausa 0,3 s, Ctrl + M'}];return {hist:this.keep(s),data:{...s.data,[s.p]:l},i:l.length-1,pg:Math.floor((l.length-1)/12),gest:'toque',prop:false,msg:'Botão adicionado. Teste antes de usar.'};}),
+undo:()=>this.undo(),
+canRec:G.act==='Atalho'||G.act==='Sequência',rec:s.rec,recTxt:s.rec?'Aperte...':'Gravar',recBg:s.rec?th.air:th.prim,recFg:'#FFFFFF',
+recGo:()=>this.setState({rec:true,msg:'Aperte as teclas do atalho agora.'}),recStop:()=>s.rec&&this.setState({rec:false}),
+recKey:e=>{if(!s.rec)return;e.preventDefault();if(['Control','Shift','Alt','Meta'].includes(e.key))return;const c=[e.ctrlKey&&'Ctrl',e.altKey&&'Alt',e.shiftKey&&'Shift',e.metaKey&&'Win',KEYN[e.key]||(e.key.length===1?e.key.toUpperCase():e.key)].filter(Boolean).join(' + ');this.editG({val:G.act==='Sequência'&&G.val?G.val+', '+c:c});this.setState({rec:false});},
+setAuto:()=>this.setState({auto:{...s.auto,[s.p]:!auto}}),
+tabs:Object.keys(s.data).map(n=>({name:n,on:!s.adding&&n===s.p,bg:!s.adding&&n===s.p?th.prim:'transparent',fg:!s.adding&&n===s.p?'#FFFFFF':th.text,pick:()=>this.setState({adding:false,p:n,i:0,pg:0,gest:'toque',msg:'O celular atualiza na hora.'})})),
+keys:list.slice(s.pg*12,s.pg*12+12).map((k,n)=>{const i=s.pg*12+n,c=C[k.kind];return {name:k.name,val:k.val,hold:k.segurar&&k.segurar.act!=='Nada'?'Segurar: '+k.segurar.name:'',on:i===s.i,bg:c[0],fg:c[1],line:c[2],shadow:i===s.i?'0 0 0 3px '+th.card+', 0 0 0 5px '+th.text:th.sh,pick:()=>this.setState({i,msg:'O celular atualiza na hora.'})};}),
+colors:Object.keys(C).map(n=>({name:C[n][3],bg:C[n][0],on:cur.kind===n,ring:cur.kind===n?'0 0 0 3px '+th.card+', 0 0 0 5px '+th.text:'none',pick:()=>this.edit({kind:n})})),
+setName:e=>this.editG({name:e.target.value}),setAct:e=>this.editG({act:e.target.value}),setVal:e=>this.editG({val:e.target.value}),
+left:()=>this.move(-1),right:()=>this.move(1),
+test:()=>this.setState({msg:'Teste enviado: '+(G.name||cur.name)+'.'})
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+publicado/
+TestResults/
+*.user
+.vs/
+.idea/
+
+# Segredos e arquivos locais
+.env
+.env.*
+*.pfx
+*.key
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

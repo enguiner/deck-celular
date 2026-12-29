@@ -1,0 +1,2078 @@
+{
+  "versao": 2,
+  "perfis": [
+    {
+      "id": "geral",
+      "nome": "Geral",
+      "processos": [],
+      "giratorio": [
+        {
+          "nome": "Volume",
+          "medida": "porcentagem",
+          "esquerda": "Tecla de mídia: abaixar",
+          "direita": "Tecla de mídia: aumentar",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Rolar",
+          "medida": "passos",
+          "esquerda": "Roda do mouse: para cima",
+          "direita": "Roda do mouse: para baixo",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "geral.copiar",
+            "nome": "Copiar",
+            "icone": "dup",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + C"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Copiar tudo",
+                "tipo": "sequencia",
+                "valor": "Ctrl + A, Ctrl + C"
+              }
+            }
+          },
+          {
+            "id": "geral.colar",
+            "nome": "Colar",
+            "icone": "paste",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + V"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Sem formato",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + V"
+              }
+            }
+          },
+          {
+            "id": "geral.recortar",
+            "nome": "Recortar",
+            "icone": "cut",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + X"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "geral.itens-copiados",
+            "nome": "Itens copiados",
+            "icone": "clip",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Win + V"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "geral.desfazer",
+            "nome": "Desfazer",
+            "icone": "undo",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Z"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "geral.refazer",
+            "nome": "Refazer",
+            "icone": "redo",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Y"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "geral.trocar-de-janela",
+            "nome": "Trocar de janela",
+            "icone": "win",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Alt + Tab"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Ver todas",
+                "tipo": "atalho",
+                "valor": "Win + Tab"
+              }
+            }
+          },
+          {
+            "id": "geral.capturar-tela",
+            "nome": "Capturar tela",
+            "icone": "shot",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Win + Shift + S"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Tela inteira",
+                "tipo": "atalho",
+                "valor": "Win + PrtSc"
+              }
+            }
+          },
+          {
+            "id": "geral.imprimir",
+            "nome": "Imprimir",
+            "icone": "print",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + P"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "geral.tela-cheia",
+            "nome": "Tela cheia",
+            "icone": "fit",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "F11"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "geral.fechar-programa",
+            "nome": "Fechar programa",
+            "icone": "x",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Alt + F4"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "geral.salvar",
+            "nome": "Salvar",
+            "icone": "save",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + S"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "premiere",
+      "nome": "Premiere",
+      "processos": [
+        "Adobe Premiere Pro.exe"
+      ],
+      "giratorio": [
+        {
+          "nome": "Agulha",
+          "medida": "tempo",
+          "esquerda": "Esquerda",
+          "direita": "Direita",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "-",
+          "direita": "=",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Áudio",
+          "medida": "passos",
+          "esquerda": "[",
+          "direita": "]",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "premiere.cortar",
+            "nome": "Cortar",
+            "icone": "cut",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + K"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Todas as faixas",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + K"
+              }
+            }
+          },
+          {
+            "id": "premiere.apagar-e-juntar",
+            "nome": "Apagar e juntar",
+            "icone": "trash",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Shift + Delete"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.marcar-entrada",
+            "nome": "Marcar entrada",
+            "icone": "inn",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "I"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Limpar entrada",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + I"
+              }
+            }
+          },
+          {
+            "id": "premiere.marcar-saida",
+            "nome": "Marcar saída",
+            "icone": "out",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "O"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Limpar saída",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + O"
+              }
+            }
+          },
+          {
+            "id": "premiere.reproduzir",
+            "nome": "Reproduzir",
+            "icone": "play",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Espaço"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.selecao",
+            "nome": "Seleção",
+            "icone": "arrow",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "V"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.marcador",
+            "nome": "Marcador",
+            "icone": "mark",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "M"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Ir ao próximo",
+                "tipo": "atalho",
+                "valor": "Shift + M"
+              }
+            }
+          },
+          {
+            "id": "premiere.transicao",
+            "nome": "Transição",
+            "icone": "trans",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + D"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "De áudio",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + D"
+              }
+            }
+          },
+          {
+            "id": "premiere.desfazer",
+            "nome": "Desfazer",
+            "icone": "undo",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Z"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Refazer",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + Z"
+              }
+            }
+          },
+          {
+            "id": "premiere.texto",
+            "nome": "Texto",
+            "icone": "text",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.salvar",
+            "nome": "Salvar",
+            "icone": "save",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + S"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Salvar como",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + S"
+              }
+            }
+          },
+          {
+            "id": "premiere.exportar",
+            "nome": "Exportar",
+            "icone": "exp",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + M"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ],
+        [
+          {
+            "id": "premiere.aparar-inicio",
+            "nome": "Aparar início",
+            "icone": "inn",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Q"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.aparar-fim",
+            "nome": "Aparar fim",
+            "icone": "out",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "W"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.velocidade",
+            "nome": "Velocidade",
+            "icone": "speed",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + R"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.ativar-clipe",
+            "nome": "Ativar clipe",
+            "icone": "eye",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Shift + E"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.renderizar",
+            "nome": "Renderizar",
+            "icone": "play",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Enter"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.vincular",
+            "nome": "Vincular",
+            "icone": "link",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + L"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.agrupar",
+            "nome": "Agrupar",
+            "icone": "group",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + G"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.colar-atributos",
+            "nome": "Colar atributos",
+            "icone": "paste",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Alt + V"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.exportar-quadro",
+            "nome": "Exportar quadro",
+            "icone": "shot",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + E"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.lamina",
+            "nome": "Lâmina",
+            "icone": "cut",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "C"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.tela-cheia",
+            "nome": "Tela cheia",
+            "icone": "fit",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + `"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "premiere.salvar-e-exportar",
+            "nome": "Salvar e exportar",
+            "icone": "exp",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "sequencia",
+                "valor": "Ctrl + S, Pausa 0,3 s, Ctrl + M"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "affinity",
+      "nome": "Affinity",
+      "processos": [
+        "Affinity.exe",
+        "Photo.exe",
+        "Designer.exe",
+        "Publisher.exe"
+      ],
+      "giratorio": [
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Pincel",
+          "medida": "passos",
+          "esquerda": "[",
+          "direita": "]",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Mover",
+          "medida": "passos",
+          "esquerda": "Esquerda",
+          "direita": "Direita",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "affinity.mover",
+            "nome": "Mover",
+            "icone": "arrow",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "V"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "affinity.caneta",
+            "nome": "Caneta",
+            "icone": "pen",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "P"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "affinity.texto",
+            "nome": "Texto",
+            "icone": "text",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "affinity.formas",
+            "nome": "Formas",
+            "icone": "shape",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "M"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "affinity.agrupar",
+            "nome": "Agrupar",
+            "icone": "group",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + G"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Soltar grupo",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + G"
+              }
+            }
+          },
+          {
+            "id": "affinity.duplicar",
+            "nome": "Duplicar",
+            "icone": "dup",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + J"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "affinity.bloquear",
+            "nome": "Bloquear",
+            "icone": "lock",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + L"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Liberar",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + L"
+              }
+            }
+          },
+          {
+            "id": "affinity.ver-tudo",
+            "nome": "Ver tudo",
+            "icone": "fit",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + 0"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "affinity.desfazer",
+            "nome": "Desfazer",
+            "icone": "undo",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Z"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Refazer",
+                "tipo": "atalho",
+                "valor": "Ctrl + Y"
+              }
+            }
+          },
+          {
+            "id": "affinity.converter-em-curvas",
+            "nome": "Converter em curvas",
+            "icone": "outl",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Enter"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "affinity.salvar",
+            "nome": "Salvar",
+            "icone": "save",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + S"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Salvar como",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + S"
+              }
+            }
+          },
+          {
+            "id": "affinity.exportar",
+            "nome": "Exportar",
+            "icone": "exp",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Alt + Shift + W"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "illustrator",
+      "nome": "Illustrator",
+      "processos": [
+        "Illustrator.exe"
+      ],
+      "giratorio": [
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Pincel",
+          "medida": "passos",
+          "esquerda": "[",
+          "direita": "]",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Mover",
+          "medida": "passos",
+          "esquerda": "Esquerda",
+          "direita": "Direita",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "illustrator.selecao",
+            "nome": "Seleção",
+            "icone": "arrow",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "V"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "illustrator.caneta",
+            "nome": "Caneta",
+            "icone": "pen",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "P"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "illustrator.texto",
+            "nome": "Texto",
+            "icone": "text",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "illustrator.formas",
+            "nome": "Formas",
+            "icone": "shape",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "M"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "illustrator.agrupar",
+            "nome": "Agrupar",
+            "icone": "group",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + G"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Soltar grupo",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + G"
+              }
+            }
+          },
+          {
+            "id": "illustrator.duplicar",
+            "nome": "Duplicar",
+            "icone": "dup",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "sequencia",
+                "valor": "Ctrl + C, Ctrl + F"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "illustrator.bloquear",
+            "nome": "Bloquear",
+            "icone": "lock",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + 2"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Liberar",
+                "tipo": "atalho",
+                "valor": "Ctrl + Alt + 2"
+              }
+            }
+          },
+          {
+            "id": "illustrator.ver-prancheta",
+            "nome": "Ver prancheta",
+            "icone": "fit",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + 0"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "illustrator.desfazer",
+            "nome": "Desfazer",
+            "icone": "undo",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Z"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Refazer",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + Z"
+              }
+            }
+          },
+          {
+            "id": "illustrator.criar-contornos",
+            "nome": "Criar contornos",
+            "icone": "outl",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + O"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "illustrator.salvar",
+            "nome": "Salvar",
+            "icone": "save",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + S"
+              },
+              "duplo": null,
+              "segurar": {
+                "nome": "Salvar como",
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + S"
+              }
+            }
+          },
+          {
+            "id": "illustrator.exportar-telas",
+            "nome": "Exportar telas",
+            "icone": "exp",
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Alt + E"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "windows",
+      "nome": "Windows",
+      "processos": [
+        "explorer.exe"
+      ],
+      "giratorio": [
+        {
+          "nome": "Volume",
+          "medida": "porcentagem",
+          "esquerda": "Tecla de mídia: abaixar",
+          "direita": "Tecla de mídia: aumentar",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Rolar",
+          "medida": "passos",
+          "esquerda": "Roda do mouse: para cima",
+          "direita": "Roda do mouse: para baixo",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "windows.pasta-criativos",
+            "nome": "Pasta Criativos",
+            "icone": "folder",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "pasta",
+                "valor": "Escolher pasta"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.downloads",
+            "nome": "Downloads",
+            "icone": "folder",
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "pasta",
+                "valor": "Downloads"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.navegador",
+            "nome": "Navegador",
+            "icone": "globe",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "programa",
+                "valor": "Chrome"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.area-de-trabalho",
+            "nome": "Área de trabalho",
+            "icone": "desk",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Win + D"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.faixa-anterior",
+            "nome": "Faixa anterior",
+            "icone": "prev",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Tecla de mídia: anterior"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.tocar-e-pausar",
+            "nome": "Tocar e pausar",
+            "icone": "play",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Tecla de mídia: tocar"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.proxima-faixa",
+            "nome": "Próxima faixa",
+            "icone": "next",
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Tecla de mídia: próxima"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.sem-som",
+            "nome": "Sem som",
+            "icone": "mute",
+            "cor": "neutro",
+            "ligaDesliga": true,
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Tecla de mídia: mudo"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.capturar-tela",
+            "nome": "Capturar tela",
+            "icone": "shot",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Win + Shift + S"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.abrir-premiere",
+            "nome": "Abrir Premiere",
+            "icone": "cut",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "programa",
+                "valor": "Premiere Pro"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.abrir-affinity",
+            "nome": "Abrir Affinity",
+            "icone": "pen",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "programa",
+                "valor": "Affinity"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "windows.bloquear-pc",
+            "nome": "Bloquear PC",
+            "icone": "lock",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Win + L"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "obs",
+      "nome": "OBS",
+      "processos": [
+        "obs64.exe"
+      ],
+      "giratorio": [
+        {
+          "nome": "Mic",
+          "medida": "porcentagem",
+          "esquerda": "Baixar o microfone",
+          "direita": "Aumentar o microfone",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "PC",
+          "medida": "porcentagem",
+          "esquerda": "Baixar o som do PC",
+          "direita": "Aumentar o som do PC",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Música",
+          "medida": "porcentagem",
+          "esquerda": "Baixar a música",
+          "direita": "Aumentar a música",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "obs.camera",
+            "nome": "Câmera",
+            "icone": "cam",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Cena: Câmera"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.tela-do-pc",
+            "nome": "Tela do PC",
+            "icone": "desk",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Cena: Tela do PC"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.camera-e-tela",
+            "nome": "Câmera e tela",
+            "icone": "group",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Cena: Câmera e tela"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.intervalo",
+            "nome": "Intervalo",
+            "icone": "pause",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Cena: Intervalo"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.microfone-mudo",
+            "nome": "Microfone mudo",
+            "icone": "mic",
+            "cor": "neutro",
+            "ligaDesliga": true,
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Mudo: microfone"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.som-do-pc-mudo",
+            "nome": "Som do PC mudo",
+            "icone": "mute",
+            "cor": "neutro",
+            "ligaDesliga": true,
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Mudo: som do PC"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.transicao",
+            "nome": "Transição",
+            "icone": "trans",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Fazer transição"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.legenda",
+            "nome": "Legenda",
+            "icone": "sub",
+            "cor": "neutro",
+            "ligaDesliga": true,
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Mostrar fonte: Legenda"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.capturar-tela",
+            "nome": "Capturar tela",
+            "icone": "shot",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Captura de tela"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.marcador",
+            "nome": "Marcador",
+            "icone": "mark",
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Criar capítulo"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.gravar",
+            "nome": "Gravar",
+            "icone": "rec",
+            "cor": "neutro",
+            "ligaDesliga": true,
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Iniciar ou parar gravação"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "obs.entrar-ao-vivo",
+            "nome": "Entrar ao vivo",
+            "icone": "live",
+            "cor": "neutro",
+            "pedeConfirmacao": true,
+            "gestos": {
+              "toque": {
+                "tipo": "obs",
+                "valor": "Iniciar ou parar transmissão"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "modelos": [
+    {
+      "id": "word",
+      "nome": "Word",
+      "processos": [
+        "WINWORD.EXE"
+      ],
+      "giratorio": [
+        {
+          "nome": "Volume",
+          "medida": "porcentagem",
+          "esquerda": "Tecla de mídia: abaixar",
+          "direita": "Tecla de mídia: aumentar",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Rolar",
+          "medida": "passos",
+          "esquerda": "Roda do mouse: para cima",
+          "direita": "Roda do mouse: para baixo",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "word.negrito",
+            "nome": "Negrito",
+            "icone": null,
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + N"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.italico",
+            "nome": "Itálico",
+            "icone": null,
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + I"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.sublinhado",
+            "nome": "Sublinhado",
+            "icone": null,
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + S"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.selecionar-tudo",
+            "nome": "Selecionar tudo",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.copiar",
+            "nome": "Copiar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + C"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.colar",
+            "nome": "Colar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + V"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.localizar",
+            "nome": "Localizar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + L"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.centralizar",
+            "nome": "Centralizar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + E"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.desfazer",
+            "nome": "Desfazer",
+            "icone": null,
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Z"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.refazer",
+            "nome": "Refazer",
+            "icone": null,
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Y"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.imprimir",
+            "nome": "Imprimir",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + P"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "word.salvar",
+            "nome": "Salvar",
+            "icone": null,
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + B"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "photoshop",
+      "nome": "Photoshop",
+      "processos": [
+        "Photoshop.exe"
+      ],
+      "giratorio": [
+        {
+          "nome": "Volume",
+          "medida": "porcentagem",
+          "esquerda": "Tecla de mídia: abaixar",
+          "direita": "Tecla de mídia: aumentar",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Rolar",
+          "medida": "passos",
+          "esquerda": "Roda do mouse: para cima",
+          "direita": "Roda do mouse: para baixo",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "photoshop.mover",
+            "nome": "Mover",
+            "icone": null,
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "V"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.pincel",
+            "nome": "Pincel",
+            "icone": null,
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "B"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.borracha",
+            "nome": "Borracha",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "E"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.texto",
+            "nome": "Texto",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.nova-camada",
+            "nome": "Nova camada",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + N"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.duplicar-camada",
+            "nome": "Duplicar camada",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + J"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.transformar",
+            "nome": "Transformar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.tirar-selecao",
+            "nome": "Tirar seleção",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + D"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.desfazer",
+            "nome": "Desfazer",
+            "icone": null,
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Z"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.ver-tudo",
+            "nome": "Ver tudo",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + 0"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.salvar",
+            "nome": "Salvar",
+            "icone": null,
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + S"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "photoshop.exportar",
+            "nome": "Exportar",
+            "icone": null,
+            "cor": "concluir",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Alt + Shift + W"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "chrome",
+      "nome": "Chrome",
+      "processos": [
+        "chrome.exe"
+      ],
+      "giratorio": [
+        {
+          "nome": "Volume",
+          "medida": "porcentagem",
+          "esquerda": "Tecla de mídia: abaixar",
+          "direita": "Tecla de mídia: aumentar",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Rolar",
+          "medida": "passos",
+          "esquerda": "Roda do mouse: para cima",
+          "direita": "Roda do mouse: para baixo",
+          "sensibilidade": 3
+        },
+        {
+          "nome": "Zoom",
+          "medida": "passos",
+          "esquerda": "Ctrl + -",
+          "direita": "Ctrl + =",
+          "sensibilidade": 3
+        }
+      ],
+      "paginas": [
+        [
+          {
+            "id": "chrome.nova-guia",
+            "nome": "Nova guia",
+            "icone": null,
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.fechar-guia",
+            "nome": "Fechar guia",
+            "icone": null,
+            "cor": "principal",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + W"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.reabrir-guia",
+            "nome": "Reabrir guia",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Shift + T"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.proxima-guia",
+            "nome": "Próxima guia",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + Tab"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.voltar",
+            "nome": "Voltar",
+            "icone": null,
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Alt + Esquerda"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.avancar",
+            "nome": "Avançar",
+            "icone": null,
+            "cor": "secundario",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Alt + Direita"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.recarregar",
+            "nome": "Recarregar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "F5"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.localizar",
+            "nome": "Localizar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + F"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.endereco",
+            "nome": "Endereço",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + L"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.favoritar",
+            "nome": "Favoritar",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + D"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.downloads",
+            "nome": "Downloads",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "Ctrl + J"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          },
+          {
+            "id": "chrome.tela-cheia",
+            "nome": "Tela cheia",
+            "icone": null,
+            "cor": "neutro",
+            "gestos": {
+              "toque": {
+                "tipo": "atalho",
+                "valor": "F11"
+              },
+              "duplo": null,
+              "segurar": null
+            }
+          }
+        ]
+      ]
+    }
+  ]
+}
