@@ -1,10 +1,10 @@
 ![Celular deitado mostrando o painel do Deck, com teclas de atalho e um botão giratório](design/divulgacao/capa-deck.jpg)
 
-# Deck
+# Deck Celular: use o celular como painel de botões do PC
 
 **Seu celular parado na mesa pode virar o melhor atalho do seu PC.**
 
-Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck é um painel de botões para Windows que muda sozinho conforme o programa que você está usando. Sem comprar aparelho, sem nuvem e sem criar conta.
+Corte no Premiere, troque de cena no OBS e ajuste o zoom com o dedo. O Deck Celular é um painel de atalhos para Windows, no estilo do Stream Deck, que muda sozinho conforme o programa que você está usando. Sem comprar aparelho, sem nuvem e sem criar conta.
 
 ![Situação: em construção](https://img.shields.io/badge/situação-em_construção-FC773C)
 ![Sistema: Windows](https://img.shields.io/badge/PC-Windows-3A3F4A)
@@ -81,4 +81,4 @@ No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece e
 
 Criado por Enguiner, com licença [MIT](LICENSE): use, mude e compartilhe, mantendo o crédito.
 
-<sub>Premiere, Illustrator, Affinity, OBS e Windows são marcas de seus donos. Este projeto não tem vínculo com eles.</sub>
+<sub>Premiere, Illustrator, Affinity, OBS, Stream Deck e Windows são marcas de seus donos. Este projeto não tem vínculo com eles.</sub>
