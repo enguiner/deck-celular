@@ -42,7 +42,7 @@ A lista completa está em [`dados/perfis-iniciais.json`](dados/perfis-iniciais.j
 
 No PC, arraste uma ação até a tecla, troque o nome e escolha o que acontece em cada gesto.
 
-![Editor do Deck no PC, com o painel no centro e a lista de ações à direita](design/telas/pc-tecla-escolhida.png)
+![Editor do Deck no PC, com o painel no centro e a lista de ações à direita](design/divulgacao/editor.png)
 
 ## Em que pé está
 
